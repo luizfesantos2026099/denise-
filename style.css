@@ -274,7 +274,7 @@ a.card{display:block;text-decoration:none;color:inherit;height:100%}
 .cl{display:inline-flex;align-items:center;justify-content:center;min-width:180px;height:64px;padding:0 28px;border-radius:16px;border:1px solid #ffffff26;background:linear-gradient(160deg,#ffffff12,#ffffff06);font:500 1.15rem var(--f1);letter-spacing:-.01em;color:var(--lt);transition:border-color .3s,background .3s,transform .3s var(--ease)}
 .cl:hover{border-color:var(--vio2);transform:translateY(-3px);color:#fff}
 .cl img{display:block;height:34px;width:auto;max-width:150px;object-fit:contain}
-@keyframes mqr{to{transform:translateX(calc(-50% - 8px))}}
+@keyframes mqr{to{transform:translateX(calc(-25% - 4px))}}
 
 .card{transform-style:preserve-3d}
 .card:hover{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
@@ -356,3 +356,6 @@ a.card{display:block;text-decoration:none;color:inherit;height:100%}
 .intro.fast.run .mk-pad{animation-delay:.4s}
 .intro.fast.run .intro__t{animation-delay:.2s;animation-duration:.25s}
 @media(max-width:640px){.card__art{height:96px;--ah:96px}.integ__svg text{font-size:36px}.clients--home{padding:26px 0 30px}.hero{min-height:calc(100svh - 120px)}}
+
+.integ__svg .hublabel{fill:var(--vio2);font:600 20px var(--f2);letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:640px){.integ__svg .hublabel{font-size:30px}}

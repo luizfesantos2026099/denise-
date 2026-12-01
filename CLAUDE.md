@@ -54,13 +54,16 @@ Decisão: comprar na **HostGator** e publicar em advmtech.com.br (domínio já �
 ## Dados oficiais da empresa (Ficha Cadastral enviada em 27/11)
 Razão social **Denise Cristina de Oliveira Barbati Ltda**, CNPJ **47.141.967/0001-57** (já no rodapé do site), Praça Barão de Japurá, 195, Vila Guarani, CEP 04313-170. A ficha tem também inscrição estadual, bancos, fornecedores (Panasonic, Andra, Telcabos, Intelbras, Newmaq) e principais clientes (Telefônica Brasil, Brinks, Conductor Tecnologia, Siri): **NÃO entram no site** (dados internos); os clientes só com autorização dela. A atividade econômica (CNAE) da ficha é comércio varejista de telefonia: o Luiz disse que isso é assunto da Denise, não precisa avisar de novo. O logo da ficha diz **"Starsonic - soluções de voz e dados"**: perguntar se é o nome antigo da empresa (ajuda na história e nos anos de mercado). O contrato do site já foi preenchido com razão social, CNPJ, endereço e representante Denise Cristina de Oliveira Barbati (assumido); faltam o CPF dela, os dados do Luiz, forma de pagamento, quem paga a hospedagem, data e testemunhas.
 
+## Respostas da Denise (WhatsApp, 1/12)
+**Mais de 300 obras** (já no site: +300, sem "(exemplo)"). **Pode usar** UNESP, USF, Grupo SEB, ADN, MRV, Brookfield e Dock (já na faixa de empresas, só nomes; faltam os LOGOS). O software que integra os sistemas é o **Defense IA** (já no site e no diagrama). No site, mostrar **comercial@ e suporte@** (feito). Ela mandou a CNH em PDF para o CPF: o CPF foi usado só no contrato; NÃO gravar CPF nem documentos no repositório. Telefônica, Brinks, Conductor e Siri (da ficha) NÃO foram autorizados por ela nessa mensagem: não mostrar.
+Acesso à HostGator: o código de verificação não chega no Proton do Luiz (advmtec@protonmail.com); ver qual e-mail está cadastrado na conta e, se preciso, pedir ao suporte da HostGator para trocar.
+
 ## Pendências (dados que só o cliente tem)
 - **"Enfatizar projetos" (feito em parte):** o site ganhou a seção "Tudo começa pelo projeto" (`#projetos`, 6 cards: levantamento de riscos, planta técnica, cabeamento, equipamentos, normas de incêndio/AVCB, integração; texto veio de uma lista que o Luiz colou, ainda NÃO confirmada pela Denise), o texto do topo diz "Projetamos, instalamos e integramos" e o item Projeto de Como funciona foi reforçado. Falta: nome do software de integração (hoje só "software") e confirmar se a ADVM faz o projeto técnico (plantas, memorial).
 - Verde: o manual de marca, logos PNG, cartões e mockups ainda estão em violeta.
 - **Contato (já no site):** WhatsApp/telefone (11) 94506-7587, e-mail suporte@advmtech.com.br (a Denise tem também denise.barbati@advmtech.com.br; trocar se preferir), São Paulo e região, SP. Domínio dela: advmtech.com.br (Registro.br). Endereço (Praça Barão de Japurá, 195, Vila Guarani, São Paulo, SP, CEP 04313-170; CERTO é "Japurá", não "Jaguara" como o Claude escreveu por engano em mensagens antigas) já está na página Contato, com o CEP da Ficha Cadastral (o Luiz mandou usar a ficha; a mensagem antiga dela dizia 04313-160). NUNCA gravar senhas no repositório; a senha do Registro.br foi colada no chat e deve ser trocada.
-- **Número real de obras atendidas:** hoje "+50" é exemplo (linha `data-count="50"` no `index.html`; apagar `data-exemplo="1"`).
 - Selo oficial da Intelbras (baixar no portal Sou Parceiro) e a classificação da ADVM no programa.
-- Autorização para citar UNESP, ADN, MRV e Grupo Field.
+- Logos das empresas autorizadas (UNESP, USF, Grupo SEB, ADN, MRV, Brookfield, Dock), fotos, ano de fundação, selo da Intelbras.
 - Escolha final de cor e símbolo. Busca no INPI antes de registrar ou imprimir em quantidade.
 - Dados de exemplo nos cartões, papel timbrado e assinatura de e-mail.
 
