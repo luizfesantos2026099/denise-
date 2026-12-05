@@ -16,11 +16,11 @@ def path(font,text,size,track,x,base):
         pen=SVGPathPen(font.getGlyphSet()); tp=TransformPen(pen,(sc,0,0,-sc,cx,base)); gl.draw(tp); d.append(pen.getCommands()); cx+=w*sc+track
     return ' '.join(d)
 SCHEMES={ # brackets, A, ADVM, tecnologia
- 'fundo-escuro':('#7c35fd','#c9bff2','#f3effd','#c9bff2'),
- 'fundo-claro':('#7c35fd','#190926','#190926','#6a2be0'),
- 'fundo-violeta':('#f3effd','#ffffff','#ffffff','#e2d9ff'),
+ 'fundo-escuro':('#06cc3e','#b9f0cb','#effaf2','#b9f0cb'),
+ 'fundo-claro':('#06cc3e','#0c2415','#0c2415','#058a2b'),
+ 'fundo-verde':('#0c2415','#0c2415','#07120b','#0c2415'),
  'branco':('#ffffff',)*4,
- 'preto':('#0b0812',)*4,
+ 'preto':('#07120b',)*4,
 }
 def symbol(b,a,ox=0,oy=0,s=1):
     t=f'transform="translate({ox} {oy}) scale({s})"'
@@ -44,7 +44,7 @@ def lockups(name,sc):
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400" role="img" aria-label="ADVM">{symbol(b,a)}</svg>'
     open(OUT+f'simbolo-{name}.svg','w').write(svg)
 for n,sc in SCHEMES.items(): lockups(n,sc)
-# ícone de app / favicon (cantos arredondados, fundo ameixa)
-open(OUT+'icone-app.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="ADVM"><rect width="100" height="100" rx="22" fill="#190926"/>'+symbol('#7c35fd','#c9bff2',14,14,.72)+'</svg>')
-open(OUT+'favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#190926"/>'+symbol('#7c35fd','#c9bff2',10,10,.8)+'</svg>')
+# ícone de app / favicon (cantos arredondados, fundo floresta)
+open(OUT+'icone-app.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="ADVM"><rect width="100" height="100" rx="22" fill="#0c2415"/>'+symbol('#06cc3e','#b9f0cb',14,14,.72)+'</svg>')
+open(OUT+'favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0c2415"/>'+symbol('#06cc3e','#b9f0cb',10,10,.8)+'</svg>')
 print(sorted(os.listdir(OUT)))

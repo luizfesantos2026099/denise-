@@ -27,7 +27,7 @@ Site e identidade visual para a **ADVM tecnologia**, integradora de segurança e
 | `index.html`, `style.css`, `script.js`, `assets/`, `fonts/` | O site (protótipo) |
 | `identidade-advm/` | Identidade completa: logos SVG/PNG, cores, redes, papelaria, manual (`index.html`) e `mockups/` |
 | `advm-site-hospedagem.zip` | Site pronto para enviar à HostGator (inclui `.htaccess` com HTTPS). Refazer o zip depois de qualquer mudança no site |
-| `advm-identidade-visual.zip` | Pacote da identidade para baixar |
+| `advm-identidade-visual.zip` | Pacote da identidade em verde para baixar (refeito em 5/12) |
 | `orcamento/` | Apresentação do orçamento (9 slides). Valores no bloco `CFG` no topo |
 | `checklist/` | Checklist do que falta (artefato com caixas de marcar) |
 | `roteiro/` | Roteiro da reunião, preços e respostas a objeções |
@@ -66,7 +66,7 @@ Orçamento real da Denise (modelo GestãoClick, 6/4/2026, cliente UNESP, R$ 64 m
 
 ## Pendências (dados que só o cliente tem)
 - **"Enfatizar projetos" (feito em parte):** o site ganhou a seção "Tudo começa pelo projeto" (`#projetos`, 6 cards: levantamento de riscos, planta técnica, cabeamento, equipamentos, normas de incêndio/AVCB, integração; texto veio de uma lista que o Luiz colou, ainda NÃO confirmada pela Denise), o texto do topo diz "Projetamos, instalamos e integramos" e o item Projeto de Como funciona foi reforçado. Falta: nome do software de integração (hoje só "software") e confirmar se a ADVM faz o projeto técnico (plantas, memorial).
-- Verde: o manual de marca, logos PNG, cartões e mockups ainda estão em violeta.
+- **Identidade refeita em VERDE (5/12):** logos (SVG e PNG), cartão, papel timbrado (PDFs em 300 dpi), assinatura de e-mail, avatar, capa do LinkedIn, posts, mockups e manual de marca, tudo em verde `#06cc3e` (nomes: Verde, Floresta `#0c2415`, Menta `#b9f0cb`, Névoa `#effaf2`, Noite `#07120b`). Sobre o verde sempre usar texto ESCURO (branco tem contraste fraco): por isso `fundo-verde` tem letras escuras. Papelaria já com dados reais (telefone, comercial@, site, CNPJ). Scripts em `ferramentas/` rodam com Python (venv com fonttools) e Node/Playwright; `mockups.js` usa Outfit 500 no lugar do 400 que não existe em `fonts/`. Manual republicado no mesmo link. Falta: nome da pessoa no cartão ("Nome Sobrenome"), logo com o selo da Intelbras, confirmar o símbolo, busca no INPI.
 - **Contato (já no site):** WhatsApp/telefone (11) 94506-7587, e-mail suporte@advmtech.com.br (a Denise tem também denise.barbati@advmtech.com.br; trocar se preferir), São Paulo e região, SP. Domínio dela: advmtech.com.br (Registro.br). Endereço (Praça Barão de Japurá, 195, Vila Guarani, São Paulo, SP, CEP 04313-170; CERTO é "Japurá", não "Jaguara" como o Claude escreveu por engano em mensagens antigas) já está na página Contato, com o CEP da Ficha Cadastral (o Luiz mandou usar a ficha; a mensagem antiga dela dizia 04313-160). NUNCA gravar senhas no repositório; a senha do Registro.br foi colada no chat e deve ser trocada.
 - Selo oficial da Intelbras (baixar no portal Sou Parceiro) e a classificação da ADVM no programa.
 - Logos das empresas autorizadas (UNESP, USF, Grupo SEB, ADN, MRV, Brookfield, Dock), fotos, ano de fundação, selo da Intelbras.

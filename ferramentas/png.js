@@ -13,7 +13,7 @@ for(const f of files){
 }
 console.log(files.length+' png');
 // folha de conferência
-const bgs={'fundo-escuro':'#0b0812','fundo-claro':'#f3effd','fundo-violeta':'#7c35fd','branco':'#2b2340','preto':'#e9e4f7'};
+const bgs={'fundo-escuro':'#07120b','fundo-claro':'#effaf2','fundo-verde':'#06cc3e','branco':'#243f2d','preto':'#e5f6ea'};
 let html='<body style="margin:0;background:#222;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px">';
 for(const n of Object.keys(bgs)){for(const t of ['horizontal','vertical','simbolo']){const f=(t==='simbolo'?'simbolo-':`logo-${t}-`)+n+'.svg';html+=`<div style="background:${bgs[n]};height:170px;display:grid;place-items:center"><img src="data:image/svg+xml;base64,${fs.readFileSync(L+f).toString('base64')}" style="max-width:85%;max-height:130px"></div>`;}}
 await pg.setViewportSize({width:1000,height:900});await pg.setContent(html);await pg.screenshot({path:process.argv[2]+'/logos_sheet.png',fullPage:true});
