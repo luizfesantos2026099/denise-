@@ -62,6 +62,8 @@ Acesso à HostGator: o código de verificação não chega no Proton do Luiz (ad
 
 Em 2/12: o código de verificação do portal HostGator não chega (o Proton recebe e envia normal). O Luiz abriu pedido de recuperação de acesso por e-mail para analise@hostgator.com.br (caminho dado pelo WhatsApp da HostGator, opção 3); chamado nº 10974, resposta em até 24 h úteis. Até liberar: não dá para enviar o zip novo do site (versão no ar é a de 28/11). Não pedir código repetidas vezes.
 
+Orçamento real da Denise (modelo GestãoClick, 6/4/2026, cliente UNESP, R$ 64 mil: 82 pontos de rede CAT6 + instalação de 60 câmeras; NÃO gravar dados do cliente no repositório): mostra o porte das obras e que ela usa um modelo sem identidade visual. Diferenças a confirmar com ela: nome "ADVM Tech" (site: "ADVM tecnologia"), telefone fixo (11) 5060-3000 (site: WhatsApp 94506-7587), endereço "Travessa Barão de Japurá, 195/197" (ficha: "Praça"). Ideia: criar modelo de orçamento com a identidade verde como entrega da identidade visual.
+
 ## Pendências (dados que só o cliente tem)
 - **"Enfatizar projetos" (feito em parte):** o site ganhou a seção "Tudo começa pelo projeto" (`#projetos`, 6 cards: levantamento de riscos, planta técnica, cabeamento, equipamentos, normas de incêndio/AVCB, integração; texto veio de uma lista que o Luiz colou, ainda NÃO confirmada pela Denise), o texto do topo diz "Projetamos, instalamos e integramos" e o item Projeto de Como funciona foi reforçado. Falta: nome do software de integração (hoje só "software") e confirmar se a ADVM faz o projeto técnico (plantas, memorial).
 - Verde: o manual de marca, logos PNG, cartões e mockups ainda estão em violeta.
