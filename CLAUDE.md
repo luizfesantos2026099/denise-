@@ -30,7 +30,7 @@ Site e identidade visual para a **ADVM tecnologia**, integradora de segurança e
 | `advm-identidade-visual.zip` | Pacote da identidade em verde para baixar (refeito em 5/12) |
 | `orcamento/` | Apresentação da proposta (9 slides, em verde). Valores no bloco `CFG` no topo |
 | `checklist/` | Checklist do que falta (artefato com caixas de marcar) |
-| `roteiro/` | Roteiro da reunião de entrega (site, e-mails e proposta), com checklist, preços, objeções e mensagem pós-reunião (reescrito em 7/12 para a reunião das 9h do dia 8/12) |
+| `roteiro/` | Roteiro da reunião de entrega (site, e-mails e proposta), com checklist, preços, objeções e mensagem pós-reunião (reescrito em 8/12 para a reunião das **17h30 do dia 8/12, com a Denise e o SÓCIO dela**: uma tela por vez em 8 passos (abrir, entender, entregar site, entregar e-mails, ponte, 3 caminhos A/B/C, fechar, encerrar), abas Antes, Preços, Objeções e Depois; anotações e marcações ficam no aparelho; chave `advm-roteiro-reuniao-v3`). Proposta em 3 caminhos: A Começar R$ 4.200 + R$ 1.800/mês, B Marca completa (recomendado) R$ 13.125 + R$ 4.500/mês, C Crescimento R$ 13.125 + R$ 8.500/mês. Falta saber o papel do sócio e o piso de preço do Luiz |
 | `ferramentas/` | Scripts que geram logos, PNGs, materiais, manual e mockups |
 | `apresentacao/`, `identidade/`, `identidade-v2/`, `identidade-v3/`, `sellix/` | **Histórico**: propostas antigas, ainda com o nome "technology". Não são para entregar |
 

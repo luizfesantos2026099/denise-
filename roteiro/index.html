@@ -3,178 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roteiro da reunião de entrega | ADVM tecnologia</title>
+<title>Roteiro da reunião | ADVM tecnologia</title>
 <style>
-:root{--bg:#07120b;--card:#0e2015;--ln:#1a3a28;--tx:#effaf2;--mut:#a8cdb6;--g:#06cc3e;--g2:#5be887;--am:#d6b25e}
+:root{--bg:#07120b;--card:#0e2015;--ln:#1a3a28;--tx:#effaf2;--mut:#a8cdb6;--g:#06cc3e;--g2:#5be887;--am:#d6b25e;--rd:#ff6b6b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:28px 18px 90px}
-.w{max-width:860px;margin:0 auto}
-h1{font-size:2rem;line-height:1.15;margin:0 0 6px}
-h2{font-size:1.35rem;margin:42px 0 10px;padding-top:10px;border-top:1px solid var(--ln)}
-h3{font-size:1.05rem;margin:22px 0 8px;color:var(--g2)}
-.sub{color:var(--mut);margin:0 0 18px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-nav a{padding:6px 14px;border:1px solid var(--ln);border-radius:99px;color:var(--mut);text-decoration:none;font-size:.9rem}
-nav a:hover{border-color:var(--g);color:#fff}
-.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;margin-bottom:7px;cursor:pointer}
-input[type=checkbox]{appearance:none;width:22px;height:22px;flex:none;margin-top:3px;border:2px solid var(--g);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px 16px 110px}
+.w{max-width:820px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}
+h2{font-size:1.35rem;margin:0 0 6px}
+h3{font-size:1.05rem;margin:20px 0 8px;color:var(--g2)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 0 10px;border-bottom:1px solid var(--ln)}
+.tabs button{flex:none;font:inherit;font-size:.95rem;padding:8px 16px;border:1px solid var(--ln);border-radius:99px;background:var(--card);color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#03140a;font-weight:700}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;margin:12px 0}
+.say,.ask,.do,.care,.show{border-left:4px solid var(--g);padding:10px 14px;margin:12px 0;background:#ffffff08;border-radius:0 10px 10px 0}
+.ask{border-color:#5aa9ff}.do,.show{border-color:var(--am)}.care{border-color:var(--rd)}
+small.l{display:block;font-size:.72rem;letter-spacing:.14em;color:var(--mut);margin-bottom:3px;font-weight:700}
+.say{font-size:1.12rem}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:24px;height:24px;flex:none;margin-top:2px;border:2px solid var(--g);border-radius:7px;display:grid;place-items:center;cursor:pointer}
 input:checked{background:var(--g)}input:checked::after{content:"";width:6px;height:11px;border:solid #03140a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.blk{background:var(--card);border:1px solid var(--ln);border-radius:16px;margin:12px 0;overflow:hidden}
-.blk__h{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--ln)}
-.t{font-size:.8rem;font-weight:700;color:#03140a;background:var(--g);padding:2px 10px;border-radius:99px;white-space:nowrap}
-.blk__h h3{margin:0;color:var(--tx)}
-.blk__b{padding:14px 18px}
-.say,.do{border-left:3px solid var(--g);padding:6px 14px;margin:10px 0;background:#ffffff08;border-radius:0 8px 8px 0}
-.do{border-color:var(--am)}
-small{display:block;font-size:.7rem;letter-spacing:.14em;color:var(--mut);margin-bottom:2px;font-weight:700}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}td:last-child{white-space:nowrap}td small{letter-spacing:0;font-weight:400;font-size:.78rem}
-th{color:var(--mut);font-weight:600;font-size:.82rem}
-.tot td{font-weight:700;color:var(--g2)}
+.step{display:none}.step.on{display:block}
+.st-h{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.t{font-size:.8rem;font-weight:700;color:#03140a;background:var(--g);padding:3px 11px;border-radius:99px;white-space:nowrap}
+.goal{color:var(--mut);margin:0 0 6px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#04100a;border-top:1px solid var(--ln);padding:10px 14px;display:none}
+.bar.on{display:block}
+.bar__in{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;background:var(--g);color:#03140a}
+.bar button.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.bar button:disabled{opacity:.35}
+.bar .mid{flex:1;text-align:center;font-size:.9rem;color:var(--mut)}
+.bar .mid b{display:block;color:var(--tx)}
+.prog{height:4px;background:var(--ln);border-radius:9px;margin:0 0 12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+textarea{width:100%;min-height:130px;background:#000a;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px;font:inherit;font-size:1rem}
+.opt{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;margin:12px 0}
+.opt.hl{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}
+.opt h3{margin:0 0 2px;color:var(--tx);font-size:1.15rem}
+.opt .badge{font-size:.72rem;background:var(--g);color:#03140a;padding:2px 9px;border-radius:99px;font-weight:700;margin-left:8px;vertical-align:middle}
+.big{font-size:1.7rem;font-weight:800;color:var(--g2);line-height:1.2}
+.big small{font-size:.9rem;font-weight:500;color:var(--mut)}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ln);padding:8px 0}.row:last-child{border:0}.row>span{min-width:0;flex:1;overflow-wrap:anywhere}.row>b{white-space:nowrap;flex:none}
 .note{background:#d6b25e18;border:1px solid #d6b25e55;border-radius:12px;padding:12px 16px;margin:14px 0}
-.ok{background:#06cc3e14;border:1px solid #06cc3e55;border-radius:12px;padding:12px 16px;margin:14px 0}
 details{background:var(--card);border:1px solid var(--ln);border-radius:12px;margin:8px 0;padding:0 16px}
-summary{cursor:pointer;padding:12px 0;font-weight:600}
+summary{cursor:pointer;padding:13px 0;font-weight:600}
 details p{margin:0 0 12px}
-pre{white-space:pre-wrap;background:#000a;border:1px solid var(--ln);border-radius:12px;padding:14px;font:inherit;font-size:.95rem}
+pre{white-space:pre-wrap;word-break:break-word;background:#000a;border:1px solid var(--ln);border-radius:12px;padding:14px;font:inherit;font-size:.95rem}
 a{color:var(--g2)}
-ul{padding-left:20px}li{margin:4px 0}
 </style>
 </head>
 <body>
 <div class="w">
-<h1>Reunião de entrega: amanhã, 9h</h1>
-<p class="sub">Entregar o site e os e-mails da ADVM e apresentar os demais serviços. Duração: cerca de 1 hora. Os valores da proposta são estimativas suas, ajuste ao seu custo antes de apresentar.</p>
-<nav><a href="#antes">Antes de entrar</a><a href="#roteiro">Roteiro</a><a href="#proposta">Proposta</a><a href="#reagir">Se ela reagir</a><a href="#objecoes">Objeções</a><a href="#depois">Depois</a><a href="#atencao">Atenção</a></nav>
+<h1>Reunião: hoje, 17h30</h1>
+<p class="sub">Com a Denise e o sócio dela. Entregar o site e os e-mails, apresentar a proposta e fechar. Use o <b>Passo a passo</b> durante a reunião: é uma tela por vez.</p>
 
-<section id="antes"><h2>Antes de entrar</h2><p class="sub">Marque cada item. O que você marca fica salvo neste aparelho.</p>
+<div class="tabs" id="tabs">
+<button data-v="antes">Antes</button><button data-v="passos">Passo a passo</button><button data-v="precos">Preços</button><button data-v="obj">Objeções</button><button data-v="depois">Depois</button>
+</div>
+
+<!-- ANTES -->
+<div class="view" id="v-antes">
+<h2>Antes de entrar</h2>
+<p class="sub">Marque cada item. Fica salvo neste aparelho.</p>
 <div class="chk">
-<label><input type="checkbox"><span>Abrir <b>https://advmtech.com.br</b> em aba anônima e no celular. Plano B se não abrir: <a href="https://claude.ai/artifact/F93Aqns9RY1AhPUPmGx6h7">pré-visualização do site</a>.</span></label>
-<label><input type="checkbox"><span>Testar e-mail: mandar de um Gmail para <b>comercial@advmtech.com.br</b>, receber e responder de dentro da caixa.</span></label>
-<label><input type="checkbox"><span>Ter as <b>senhas das 4 caixas</b> anotadas em lugar seguro (nunca no WhatsApp aberto). Usar o botão "Compartilhar informações de login" do painel de e-mails.</span></label>
-<label><input type="checkbox"><span>Abrir em abas: <a href="https://claude.ai/artifact/Dyv3ZznLDwLPkKzgFfLyqQ">apresentação da proposta</a>, <a href="https://claude.ai/artifact/HrkJfp4Pq78eUbK8YWs8Xi">manual de marca</a> e o <a href="https://claude.ai/artifact/NtJcvzAW9UhZq2f8emwvno">contrato do site</a>.</span></label>
-<label><input type="checkbox"><span>Contrato do site pronto para assinar: seus dados, forma de pagamento (R$ 1.400), quem paga a hospedagem, data e testemunhas ou assinatura eletrônica. Revisão de advogado se possível.</span></label>
-<label><input type="checkbox"><span>Conferir o valor da proposta no seu custo por hora e o seu piso de desconto.</span></label>
-<label><input type="checkbox"><span>Levar a lista do que falta dela (bloco 4).</span></label>
-<label><input type="checkbox"><span>Apagar do celular o PDF da CNH que ela mandou, se já não precisar.</span></label>
-</div></section>
+<label><input type="checkbox"><span>Abrir <b>advmtech.com.br</b> no computador e no celular. Se não abrir: <a href="https://claude.ai/artifact/F93Aqns9RY1AhPUPmGx6h7">pré-visualização do site</a>.</span></label>
+<label><input type="checkbox"><span>Testar e-mail: mandar de um Gmail para <b>comercial@advmtech.com.br</b> e responder de dentro da caixa.</span></label>
+<label><input type="checkbox"><span>Ter as <b>senhas das 4 caixas</b> prontas (entregar em mãos ou pelo botão "Compartilhar informações de login" do painel; nunca no WhatsApp aberto).</span></label>
+<label><input type="checkbox"><span>Deixar abertas em abas: <a href="https://claude.ai/artifact/Dyv3ZznLDwLPkKzgFfLyqQ">proposta</a>, <a href="https://claude.ai/artifact/HrkJfp4Pq78eUbK8YWs8Xi">manual de marca</a> e <a href="https://claude.ai/artifact/NtJcvzAW9UhZq2f8emwvno">contrato do site</a>.</span></label>
+<label><input type="checkbox"><span>Contrato do site pronto para assinar: seus dados, forma de pagamento (R$ 1.400), quem paga a hospedagem, data.</span></label>
+<label><input type="checkbox"><span>Decidir ANTES o seu piso: o menor valor que você aceita no mensal. Anote e não mostre.</span></label>
+<label><input type="checkbox"><span>Decidir ANTES a data limite do desconto de 15% (só use se você de fato for cumprir).</span></label>
+<label><input type="checkbox"><span>Caderno ou papel para anotar. Celular no silencioso.</span></label>
+</div>
+<div class="card"><b>Mande uma mensagem curta para a Denise antes:</b>
+<pre>Oi Denise! Pra reunião de hoje às 17h30: seu sócio vai participar, né? Me conta rapidinho o que ele faz na empresa e o que ele mais espera ver, assim eu já deixo tudo ajustado pra vocês dois. Até daqui a pouco!</pre></div>
+<h3>As 6 regras do fechamento</h3>
+<div class="card"><ol style="margin:0;padding-left:20px">
+<li><b>Pergunte mais do que fale.</b> Nos primeiros minutos, eles falam.</li>
+<li><b>Fale com os dois.</b> Olhe para o sócio quando falar de dinheiro e resultado.</li>
+<li><b>Falou o preço? Fique calado.</b> Quem fala primeiro depois do preço perde força.</li>
+<li><b>Pergunte "qual dos três?"</b>, nunca "vocês querem?". Assim a conversa é sobre qual, e não sobre se.</li>
+<li><b>Desconto só em troca de algo</b> (menos meses, outro caminho). Nunca de graça, nunca na hora do susto.</li>
+<li><b>Não prometa resultado</b> (pedidos, seguidores, posição no Google). Prometa o trabalho e a medição.</li></ol></div>
+</div>
 
-<section id="roteiro"><h2>O roteiro, em blocos</h2>
+<!-- PASSOS -->
+<div class="view" id="v-passos">
+<div class="prog"><i id="prog"></i></div>
 
-<div class="blk"><div class="blk__h"><span class="t">0 a 5 min</span><h3>1. Abertura</h3></div><div class="blk__b">
-<div class="say"><small>FALE</small>"Hoje eu vim entregar duas coisas que já estão funcionando: o site no ar e os seus e-mails profissionais. Depois eu quero te mostrar como fazer a marca da ADVM ficar do tamanho das obras que vocês fazem."</div>
-<div class="do"><small>FAÇA</small>Comece pelo que foi entregue, e não pela venda. Isso cria confiança antes de falar de valor.</div>
-</div></div>
-
-<div class="blk"><div class="blk__h"><span class="t">5 a 15 min</span><h3>2. Entregar o site</h3></div><div class="blk__b">
-<ul><li>Abra <b>advmtech.com.br</b> com ela olhando. Mostre o cadeado, a abertura do A, o <b>+300 obras</b> e a faixa das empresas que ela autorizou.</li>
-<li>Mostre o diagrama "Tudo conversa entre si" e o <b>Defense IA</b> (foi ela que informou).</li>
-<li>Abra no celular e envie o link para o WhatsApp dela (veja a imagem de pré-visualização).</li>
-<li>Mostre o botão do WhatsApp e o formulário, e diga para onde as mensagens chegam.</li></ul>
-<div class="say"><small>FALE</small>"Você tem 30 dias para pedir os ajustes que quiser, sem limite de rodadas. Anote tudo que vier à cabeça nesses dias e me mande por escrito."</div>
-<div class="do"><small>CONFIRME</small>Os textos de <b>Projetos</b> (levantamento, planta técnica, normas e AVCB): são o que a ADVM faz de verdade? Se não, ajuste na hora.</div>
-</div></div>
-
-<div class="blk"><div class="blk__h"><span class="t">15 a 25 min</span><h3>3. Entregar os e-mails</h3></div><div class="blk__b">
-<ul><li><b>4 caixas:</b> valeria.andrade@, denise.barbati@, suporte@ e comercial@advmtech.com.br (1 GB cada).</li>
-<li>Entregue o acesso de cada uma e peça para <b>trocar a senha no primeiro acesso</b>.</li>
-<li>Mostre o webmail e como colocar no celular (aplicativo Titan). A conta da Denise é a <b>administradora</b>.</li>
-<li>Mostre que o site mostra <b>comercial@ e suporte@</b>.</li></ul>
-<div class="say"><small>FALE</small>"A hospedagem e os e-mails ficam no nome da empresa. A renovação a partir do segundo ano é por conta da ADVM. A HostGator estima cerca de R$ 439 por ano, mas o valor pode mudar."</div>
-<div class="do"><small>CUIDADO</small>Senhas só entregues em mãos ou pelo botão de compartilhar do painel. Combine quem guarda a senha do portal da HostGator (hoje o e-mail cadastrado é o seu Proton): sugira trocar para um e-mail que ela controle.</div>
-</div></div>
-
-<div class="blk"><div class="blk__h"><span class="t">25 a 30 min</span><h3>4. O que falta dela</h3></div><div class="blk__b">
-<ul><li><b>Logos</b> de UNESP, USF, Grupo SEB, ADN, MRV, Brookfield e Dock (autorizados por ela).</li>
-<li><b>Fotos:</b> dela, da equipe e de 5 a 10 obras (sem mostrar onde ficam os equipamentos de segurança).</li>
-<li><b>Selo oficial da Intelbras</b> (Portal Sou Parceiro, Materiais de Marketing) e a classificação da ADVM.</li>
-<li><b>História:</b> ano de fundação e quem fundou. Perguntar: "Starsonic" é o nome antigo?</li>
-<li><b>Nome:</b> o orçamento dela diz "ADVM Tech" e o site, "ADVM tecnologia". Qual vale?</li>
-<li><b>Telefone:</b> o orçamento tem (11) 5060-3000 e o site, o WhatsApp (11) 94506-7587. Quer os dois?</li></ul>
-</div></div>
-
-<div class="blk"><div class="blk__h"><span class="t">30 a 50 min</span><h3>5. Apresentar a proposta</h3></div><div class="blk__b">
-<div class="say"><small>FALE</small>"Hoje a ADVM entrega obras de dezenas de milhares de reais, mas os seus orçamentos saem num modelo sem a sua marca. O que eu proponho é a empresa parecer o que ela é."</div>
-<ul><li>Abra o <b>manual de marca</b> e mostre o cartão, o papel timbrado e a fachada em verde.</li>
-<li>Mostre como ficaria o <b>modelo de orçamento</b> com a marca (se já tiver gerado).</li>
-<li>Mostre o <b>cartão e o papel timbrado do brinde</b> (impressos, se já tiver; senão, os PDFs no celular).</li>
-<li>Apresente a oferta recomendada e a tabela abaixo. <b>Só mostre as menores se ela reagir.</b></li></ul>
-<div class="do"><small>NÃO FAÇA</small>Não prometa pedidos de orçamento, seguidores ou posição no Google. O serviço é de meio, e não de resultado.</div>
-</div></div>
-
-<div class="blk"><div class="blk__h"><span class="t">50 a 60 min</span><h3>6. Fechar</h3></div><div class="blk__b">
-<ul><li>Assinar o <b>contrato do site</b> (R$ 1.400).</li>
-<li>Se ela aceitar a proposta, combinar <b>50% de entrada</b> e a data de início.</li>
-<li>Se pedir tempo, marcar <b>a data da resposta</b> (por exemplo, em 3 dias).</li>
-<li>Combinar o prazo dela para mandar logos, fotos e selo.</li>
-<li>Brinde: confirmar <b>nome e cargo</b> de cada pessoa para os cartões e a quantidade de cada item. A impressão é por sua conta.</li></ul>
-</div></div>
+<section class="step"><div class="st-h"><span class="t">3 min</span><h2>1. Abrir</h2></div>
+<p class="goal">Criar clima e combinar o que vai acontecer.</p>
+<div class="say"><small class="l">FALE</small>"Boa tarde! [nome do sócio], prazer, eu sou o Luiz, fui eu que fiz o site da ADVM. Hoje eu quero fazer três coisas com vocês: entregar o site, entregar os e-mails e mostrar um caminho para a marca da empresa ficar do tamanho das obras que vocês fazem. Uns 45 minutos. Pode ser?"</div>
+<div class="do"><small class="l">FAÇA</small>Olhe para os dois. Aperte a mão do sócio, chame pelo nome.</div>
+<div class="say"><small class="l">FALE (ponte com a Denise)</small>"A Denise me contou que a empresa cresceu muito por indicação e que ainda não tem marca nem redes sociais. É daí que eu parto."</div>
 </section>
 
-<section id="proposta"><h2>A proposta, em números</h2>
-<p class="sub">Estimativas suas, de acordo com o porte da empresa. Contrato mínimo de 6 meses no mensal.</p>
-<table><tr><th>O que é</th><th>O que inclui</th><th>Valor</th></tr>
-<tr><td><b>Site</b></td><td>Já entregue e aprovado</td><td>R$ 1.400</td></tr>
-<tr><td><b>Identidade visual Profissional</b></td><td>Logo, manual de marca, cartão, papel timbrado, assinatura de e-mail, capas de rede, <b>modelo de orçamento e proposta</b>, arte do uniforme e do adesivo</td><td>R$ 8.500<br><small>R$ 7.225 com o mensal (15% de desconto)</small></td></tr>
-<tr><td><b>Presença digital (uma vez)</b></td><td>Perfis no LinkedIn, Instagram, Google e WhatsApp Business, <b>Google Analytics e Search Console</b>, plano de 90 dias</td><td>R$ 4.500</td></tr>
-<tr><td><b>Brinde</b></td><td>Cartões de visita (um por pessoa) e papel timbrado, <b>já impressos e entregues, de presente</b> ao fechar a identidade</td><td>incluso</td></tr>
-<tr class="tot"><td>Para começar</td><td>Site + identidade com desconto + presença digital</td><td>R$ 13.125</td></tr>
-<tr class="tot"><td>Depois, todo mês</td><td>Plano Completo: Instagram e LinkedIn, 12 posts, 2 vídeos, Google atualizado, relatório</td><td>R$ 4.500</td></tr></table>
-<p>Em 6 meses, sem o site: R$ 7.225 + R$ 4.500 + 6 × R$ 4.500 = <b>R$ 38.725</b>.</p>
-<h3>Os outros planos mensais</h3>
-<table><tr><th>Plano</th><th>Inclui</th><th>Valor/mês</th></tr>
-<tr><td>Presença</td><td>1 rede social, 8 posts, perfil do Google</td><td>R$ 1.800</td></tr>
-<tr><td>Completo (recomendado)</td><td>Instagram e LinkedIn, 12 posts, 2 vídeos, Google, relatório</td><td>R$ 4.500</td></tr>
-<tr><td>Crescimento</td><td>20 posts, mais vídeos, funil, anúncios e <b>1 diária de gravação presencial por mês feita por você</b> (Grande SP)</td><td>R$ 8.500</td></tr>
-<tr><td>Diária extra de gravação (opcional)</td><td>Segunda ida do mês, por exemplo uma no escritório e outra numa obra autorizada</td><td>R$ 900</td></tr>
-<tr><td>Deslocamento de cada ida</td><td>Cobrado à parte, por ida de gravação (você sai de Ubatuba, de ônibus)</td><td>R$ 400</td></tr>
-<tr><td>Relatório de visitas e pedidos (opcional)</td><td>Analytics: visitas, de onde vêm e quantos pediram orçamento</td><td>R$ 900</td></tr></table>
-<div class="note"><b>Não está incluso:</b> verba de anúncios, deslocamento de cada ida de gravação (R$ 400), equipamento de proteção para entrar em obra, produção física além do brinde (uniforme, adesivo, fachada, novas tiragens) e diária extra de gravação (R$ 900).</div>
+<section class="step"><div class="st-h"><span class="t">5 min</span><h2>2. Entender</h2></div>
+<p class="goal">Antes de mostrar qualquer coisa, deixe eles falarem. As respostas vão ser usadas no fechamento.</p>
+<div class="ask"><small class="l">PERGUNTE (faça 3 destas e depois CALE)</small><ul>
+<li><b>Ao sócio:</b> "Qual é o seu papel na ADVM, e o que você mais quer ver melhorar nos próximos meses?"</li>
+<li>"Hoje, como chegam os clientes novos? Indicação, licitação, ligação?"</li>
+<li>"Quando alguém pesquisa a ADVM no Google, o que vocês gostariam que ele encontrasse?"</li>
+<li>"Daqui a 6 meses, o que teria que ter acontecido para vocês dizerem: valeu a pena?"</li></ul></div>
+<div class="do"><small class="l">FAÇA</small>Anote as palavras exatas deles. Repita: "Então o mais importante pra vocês é..." Depois use essas palavras na proposta.</div>
+<small class="l">ANOTAÇÕES (ficam salvas neste aparelho)</small>
+<textarea id="notas" placeholder="O que eles disseram..."></textarea>
 </section>
 
-<section id="reagir"><h2>Se ela reagir</h2>
-<ul><li><b>Achou caro:</b> ofereça o <b>Essencial</b> (identidade R$ 2.800) com o plano Presença (R$ 1.800/mês). Para começar: R$ 1.400 + R$ 2.800 + presença digital a combinar.</li>
-<li><b>Quer mais:</b> identidade <b>Corporativa</b> (R$ 14.000, com proposta comercial, apresentação institucional, arte de fachada e viatura, e treinamento da equipe) e plano <b>Crescimento</b> (R$ 8.500/mês).</li>
-<li><b>Quer testar:</b> proponha 3 meses em vez de 6, sem desconto na identidade.</li></ul>
-<p>Combinados: <b>50% de entrada</b> e o resto na entrega; mensal pago todo dia 5; até 2 rodadas de ajuste por entrega de criação; direitos de uso passam para a ADVM depois do pagamento final.</p>
+<section class="step"><div class="st-h"><span class="t">10 min</span><h2>3. Entregar o site</h2></div>
+<p class="goal">Entregar com orgulho. Isso é prova de que você cumpre.</p>
+<div class="show"><small class="l">MOSTRE (nesta ordem)</small><ul>
+<li>Abra <b>advmtech.com.br</b>: cadeado, abertura animada do A, <b>+300 obras</b> e as empresas que ela autorizou.</li>
+<li>O diagrama "Tudo conversa entre si" e o <b>Defense IA</b>.</li>
+<li>O botão de WhatsApp e o formulário: diga para onde chegam as mensagens.</li>
+<li>No celular: mande o link para o WhatsApp deles e mostre a imagem de pré-visualização.</li></ul></div>
+<div class="say"><small class="l">FALE</small>"Vocês têm 30 dias para pedir qualquer ajuste, sem limite de rodadas. Anotem o que lembrarem e me mandem por escrito."</div>
+<div class="ask"><small class="l">CONFIRME</small>Os textos de <b>Projetos</b> (levantamento, planta técnica, normas, AVCB): a ADVM faz isso de verdade? Se não, ajuste na hora.</div>
 </section>
 
-<section id="objecoes"><h2>Objeções e como responder</h2>
-<details><summary>"Está caro."</summary><p>"Entendo. Com o que você está comparando? A identidade serve para todos os orçamentos, uniformes, fachada e redes pelos próximos anos. E o valor de um mês inteiro é bem menor que uma única obra que vocês fecham. Se preferir, começamos pelo Essencial."</p></details>
-<details><summary>"Nossos clientes vêm por indicação, não pela internet."</summary><p>"Faz sentido, e é exatamente por isso. Quem recebe a indicação vai olhar o site e o orçamento antes de decidir. Hoje o orçamento sai sem a marca. A identidade e o site mostram que a empresa é tão grande quanto as obras."</p></details>
-<details><summary>"Preciso pensar."</summary><p>"Claro. O que você gostaria de ver melhor? Combinamos uma data para a sua resposta, e eu deixo a proposta com os valores válidos por 15 dias."</p></details>
-<details><summary>"Não tenho tempo para gravar vídeo."</summary><p>"Você não precisa gravar. No plano Completo, a equipe manda fotos e vídeos curtos do celular, seguindo um roteiro simples, e eu cuido do resto. No Crescimento, eu mesmo gravo uma diária por mês."</p></details>
-<details><summary>"Posso mostrar obra de cliente grande?"</summary><p>"Só com a autorização do cliente, e nunca mostrando onde ficam câmeras e equipamentos de segurança. Esse cuidado também é um diferencial para quem contrata."</p></details>
-<details><summary>"Meu sobrinho faz isso mais barato."</summary><p>"Pode ser. O que eu entrego é a marca inteira, o manual para a equipe usar sem errar e o acompanhamento todo mês. Eu mostro o resultado antes de você decidir."</p></details>
+<section class="step"><div class="st-h"><span class="t">5 min</span><h2>4. Entregar os e-mails</h2></div>
+<p class="goal">Mais uma entrega concreta, antes de falar de venda.</p>
+<div class="show"><small class="l">MOSTRE</small><ul>
+<li><b>4 caixas:</b> valeria.andrade@, denise.barbati@, suporte@ e comercial@advmtech.com.br.</li>
+<li>Entregue o acesso e peça para <b>trocar a senha no primeiro acesso</b>.</li>
+<li>Webmail e aplicativo Titan no celular. A Denise é a administradora.</li></ul></div>
+<div class="say"><small class="l">FALE</small>"A hospedagem e os e-mails ficam no nome da empresa. A partir do segundo ano a renovação é por conta da ADVM: a HostGator estima uns R$ 439 por ano, mas o valor pode mudar."</div>
+<div class="care"><small class="l">CUIDADO</small>Senha só em mãos ou pelo botão de compartilhar. A conta da HostGator está no seu e-mail: combine de passar para um e-mail que a ADVM controle.</div>
 </section>
 
-<section id="depois"><h2>Depois da reunião</h2>
-<h3>Próximos passos, em ordem</h3>
-<ol><li>Mandar o resumo por WhatsApp no mesmo dia.</li><li>Receber logos, fotos, selo e a história, e me passar (eu atualizo o site e gero o zip).</li><li>Se ela fechar: contrato completo, entrada e início da identidade.</li><li>Entregar o modelo de orçamento com a marca na primeira semana.</li></ol>
-<h3>Mensagem pronta</h3>
-<pre>Denise, obrigado pela reunião de hoje! Resumo:
-
-✅ Entregue: site no ar (advmtech.com.br) e 4 e-mails profissionais.
-📌 Preciso de você: logos das empresas, fotos (suas e das obras), selo oficial da Intelbras e o ano de fundação.
-💼 Proposta: identidade visual + presença digital + plano mensal (apresentação enviada). Valores válidos por 15 dias.
-
-Qualquer ajuste no site, é só me mandar por aqui nos próximos 30 dias. Abraço!</pre>
+<section class="step"><div class="st-h"><span class="t">3 min</span><h2>5. A ponte para a proposta</h2></div>
+<p class="goal">Mostrar o buraco, sem criticar. É aqui que a venda nasce.</p>
+<div class="say"><small class="l">FALE</small>"Hoje a ADVM tem um site e e-mails profissionais. Mas vocês fecham obras grandes, e o orçamento ainda sai num modelo comum, sem a marca da empresa, sem Instagram nem LinkedIn. Quem recebe uma indicação pesquisa antes de fechar. O próximo passo é a empresa parecer o que ela já é."</div>
+<div class="ask"><small class="l">PERGUNTE</small>"Isso faz sentido pra vocês?" (espere o sim, olhando para os dois)</div>
+<div class="show"><small class="l">MOSTRE</small><ul>
+<li>O <b>manual de marca</b>: cartão, papel timbrado, camisa, fachada, tudo em verde.</li>
+<li>O mockup do <b>brinde</b>: papel timbrado e cartões com os nomes deles.</li></ul></div>
 </section>
 
-<section id="atencao"><h2>Pontos de atenção</h2>
-<div class="note"><ul>
-<li><b>Valores são estimativas</b>, e a renovação da hospedagem (cerca de R$ 439/ano) é uma estimativa da HostGator.</li>
-<li><b>Acesso à HostGator:</b> a conta está com o seu e-mail Proton. Combine passar para um e-mail da ADVM e anote o chamado 10974 se ainda estiver aberto.</li>
-<li><b>Não prometa resultado</b> (pedidos, seguidores, posição no Google).</li>
-<li><b>Autorização:</b> clientes só aparecem como ela autorizou. Telefônica, Brinks, Conductor e Siri (da ficha) não foram autorizados.</li>
-<li><b>Segurança:</b> nunca mostre posição de câmeras, plantas ou fragilidades de clientes em nenhum material.</li>
-<li><b>Intelbras:</b> só o selo oficial, sem o nome no perfil ou no e-mail, sem comparar com outras marcas e sem promessa de garantia em nome deles.</li>
-<li><b>Contrato:</b> peça revisão de um advogado antes de assinar valores altos.</li></ul></div>
+<section class="step"><div class="st-h"><span class="t">10 min</span><h2>6. Os três caminhos</h2></div>
+<p class="goal">Mostre três opções. Quem escolhe entre opções não pergunta "vou ou não vou".</p>
+<div class="say"><small class="l">FALE</small>"Montei três caminhos. Eu recomendo o do meio, mas vocês decidem."</div>
+<div class="show"><small class="l">MOSTRE (use a aba Preços ou a proposta)</small><ul>
+<li><b>A, Começar:</b> marca básica + 1 rede social. R$ 4.200 para começar e R$ 1.800 por mês.</li>
+<li><b>B, Recomendado:</b> marca completa + todas as redes + modelo de orçamento. R$ 13.125 para começar e R$ 4.500 por mês.</li>
+<li><b>C, Crescimento:</b> tudo do B + vídeos e eu gravando presencialmente. R$ 13.125 para começar e R$ 8.500 por mês.</li></ul></div>
+<div class="say"><small class="l">FALE (brinde)</small>"E quem fecha a identidade ganha de presente os cartões de visita e o papel timbrado, já impressos."</div>
+<div class="care"><small class="l">REGRA</small>Diga cada preço claramente e <b>pare de falar</b>. Não explique demais, não peça desculpa pelo valor. Não prometa resultado: "Eu entrego o trabalho e mostro os números todo mês (Google Analytics)."</div>
+</section>
+
+<section class="step"><div class="st-h"><span class="t">10 min</span><h2>7. Fechar</h2></div>
+<p class="goal">Pergunta de escolha. Depois, silêncio.</p>
+<div class="ask"><small class="l">PERGUNTE</small>"Qual desses três caminhos faz mais sentido pra vocês: o A, o B ou o C?"<br><b>E CALE. Conte até 10 na cabeça.</b></div>
+<h3>Se escolherem um caminho</h3>
+<div class="say"><small class="l">FALE</small>"Ótimo! Funciona assim: entrada de 50% e o resto na entrega. O mensal começa no mês que vem, pago todo dia 5. Posso mandar o contrato hoje ainda?"</div>
+<div class="do"><small class="l">AJUDA</small>No B, a entrada de 50% é <b>R$ 5.862,50</b> (identidade R$ 7.225 + presença R$ 4.500, divididos por dois).</div>
+<h3>Aconteça o que acontecer, hoje:</h3>
+<ul><li><b>Assinar o contrato do site</b> (R$ 1.400).</li>
+<li><b>Pedir o material:</b> logos das empresas autorizadas, fotos (deles e das obras), selo da Intelbras, ano de fundação e história. Combine uma data.</li>
+<li><b>Perguntar:</b> a marca é "ADVM Tech" ou "ADVM tecnologia"? E o telefone fixo entra no site?</li>
+<li><b>Brinde:</b> nome completo, cargo e quantos cartões de cada pessoa.</li></ul>
+<h3>Se disserem "vamos pensar"</h3>
+<div class="say"><small class="l">FALE</small>"Claro. Para eu ajudar de verdade: o que precisa ficar mais claro para vocês decidirem? É o valor, o escopo ou outra coisa?"<br>(Responda a dúvida. Depois:) "Combinamos uma data para a resposta de vocês? A proposta vale por 15 dias."</div>
+<div class="note"><b>Urgência honesta (opcional):</b> "O desconto de 15% na identidade vale se fecharem até [data que você escolheu]." Só use se você for cumprir.</div>
+</section>
+
+<section class="step"><div class="st-h"><span class="t">2 min</span><h2>8. Encerrar</h2></div>
+<p class="goal">Terminar com próximos passos claros, mesmo que ainda não tenham fechado.</p>
+<div class="say"><small class="l">FALE</small>"Então combinamos: o site e os e-mails estão entregues, vocês me mandam [o material] até [data], e eu mando hoje o resumo e a proposta. Obrigado pela confiança, foi um prazer conhecer vocês dois."</div>
+<div class="do"><small class="l">FAÇA</small>Mande o resumo no WhatsApp ainda hoje (modelo na aba <b>Depois</b>). Quem responde rápido fecha mais.</div>
 </section>
 </div>
+
+<!-- PRECOS -->
+<div class="view" id="v-precos">
+<h2>Preços, de bolso</h2>
+<p class="sub">Contrato mínimo de 6 meses no mensal. Estimativas suas, de acordo com o porte da empresa.</p>
+
+<div class="opt"><h3>A. Começar</h3><p class="sub" style="margin:2px 0 8px">Para quem quer uma marca profissional sem se comprometer muito.</p>
+<div class="row"><span>Site (já entregue)</span><b>R$ 1.400</b></div>
+<div class="row"><span>Identidade Essencial: logo, cores, fontes, mini guia, avatar</span><b>R$ 2.800</b></div>
+<div class="row"><span>Mensal Presença: 1 rede social, 8 posts, perfil do Google</span><b>R$ 1.800</b></div>
+<div class="big">R$ 4.200 <small>para começar (com o site)</small> + R$ 1.800<small>/mês</small></div>
+<p class="sub" style="margin:6px 0 0">A criação dos perfis fica a combinar.</p></div>
+
+<div class="opt hl"><h3>B. Marca completa <span class="badge">Recomendado</span></h3><p class="sub" style="margin:2px 0 8px">Para a empresa parecer do tamanho das obras que faz.</p>
+<div class="row"><span>Site (já entregue)</span><b>R$ 1.400</b></div>
+<div class="row"><span>Identidade Profissional: logo, manual de marca, cartão, papel timbrado, assinatura de e-mail, capas, <b>modelo de orçamento e proposta com a marca</b>, arte de uniforme e adesivo<br><small>15% de desconto por contratar o mensal (de R$ 8.500)</small></span><b>R$ 7.225</b></div>
+<div class="row"><span>Presença digital (uma vez): perfis LinkedIn, Instagram, Google, WhatsApp Business, Analytics e Search Console, plano de 90 dias</span><b>R$ 4.500</b></div>
+<div class="row"><span>Brinde: cartões e papel timbrado impressos</span><b>incluso</b></div>
+<div class="row"><span>Mensal Completo: Instagram e LinkedIn, 12 posts, 2 vídeos, Google atualizado, relatório</span><b>R$ 4.500</b></div>
+<div class="big">R$ 13.125 <small>para começar (com o site)</small> + R$ 4.500<small>/mês</small></div>
+<p class="sub" style="margin:6px 0 0">Em 6 meses, sem o site: <b>R$ 38.725</b>. Entrada de 50% sobre identidade e presença: R$ 5.862,50.</p></div>
+
+<div class="opt"><h3>C. Crescimento</h3><p class="sub" style="margin:2px 0 8px">Tudo do B, com mais conteúdo e você gravando presencialmente.</p>
+<div class="row"><span>Começar: igual ao B</span><b>R$ 13.125</b></div>
+<div class="row"><span>Mensal Crescimento: 20 posts, mais vídeos, funil, gestão de anúncios e <b>1 diária de gravação por mês</b> em São Paulo</span><b>R$ 8.500</b></div>
+<div class="big">R$ 13.125 <small>para começar</small> + R$ 8.500<small>/mês</small></div>
+<p class="sub" style="margin:6px 0 0">Em 6 meses, sem o site: R$ 62.725. Deslocamento de R$ 400 por ida cobrado à parte (você vem de Ubatuba). 2 idas no mês: 8.500 + 900 + 2 × 400 = R$ 10.200/mês.</p></div>
+
+<h3>Extras, se pedirem</h3>
+<div class="card">
+<div class="row"><span>Relatório mensal de visitas e pedidos (Analytics)</span><b>R$ 900</b></div>
+<div class="row"><span>Diária extra de gravação</span><b>R$ 900</b></div>
+<div class="row"><span>Deslocamento de cada ida de gravação</span><b>R$ 400</b></div>
+<div class="row"><span>Identidade Corporativa (proposta comercial, apresentação, fachada e viatura, treinamento)</span><b>R$ 14.000</b></div></div>
+
+<h3>O que você pode ceder (nesta ordem)</h3>
+<div class="card"><ol style="margin:0;padding-left:20px">
+<li><b>Trocar de caminho</b> (do B para o A). Em vez de baixar o preço.</li>
+<li><b>Parcelar a entrada</b> em 2 vezes (decisão sua).</li>
+<li><b>3 meses em vez de 6</b>, sem o desconto de 15% na identidade.</li></ol></div>
+<div class="note"><b>Nunca:</b> baixar o mensal sem tirar algo do pacote. <b>Não incluso:</b> verba de anúncios, EPI para obra, produção física além do brinde (uniforme, adesivo, fachada, novas tiragens).</div>
+<p><b>Combinados:</b> 50% de entrada e o resto na entrega; mensal pago todo dia 5; até 2 rodadas de ajuste por entrega de criação; direitos de uso passam para a ADVM depois do pagamento final.</p>
+</div>
+
+<!-- OBJECOES -->
+<div class="view" id="v-obj">
+<h2>Se eles disserem...</h2>
+<p class="sub">Regra: ouça até o fim, agradeça a dúvida, responda curto e pergunte.</p>
+<details><summary>"Está caro."</summary><p>"Entendo. Está caro comparado com o quê?" (ouça.) "A identidade vale para todos os orçamentos, uniformes, fachada e redes pelos próximos anos, e o valor de um mês é bem menor que uma única obra que vocês fecham. Se preferir, começamos pelo caminho A."</p></details>
+<details><summary>"Qual é o retorno? Vai trazer cliente?"</summary><p>"Não vou prometer número de pedidos, porque ninguém honesto promete isso. O que eu prometo é o trabalho feito e a medição: com o Google Analytics, todo mês vocês veem quantas pessoas visitaram o site e quantas pediram orçamento. Se um único cliente novo vier, já cobre vários meses."</p></details>
+<details><summary>"Nossos clientes vêm por indicação."</summary><p>"É exatamente por isso. Quem recebe a indicação vai olhar o site e o orçamento antes de decidir. Hoje o orçamento sai sem a marca. A marca mostra que a empresa é tão grande quanto as obras."</p></details>
+<details><summary>"Preciso pensar / conversar entre nós."</summary><p>"Claro, vocês dois estão aqui, então se quiserem eu saio um minuto." (Depois:) "O que precisa ficar claro para decidirem? Combinamos uma data para a resposta? A proposta vale 15 dias."</p></details>
+<details><summary>"Por que 6 meses?"</summary><p>"Porque marca e redes são trabalho de construção: nos primeiros meses é a base e depois vêm os resultados. Se preferirem testar, faço 3 meses, mas sem o desconto de 15% na identidade."</p></details>
+<details><summary>"Meu sobrinho / outra agência faz mais barato."</summary><p>"Pode ser. O que eu entrego é a marca inteira, o manual para a equipe usar sem errar e o acompanhamento todo mês. E vocês já viram o site e o manual: é esse o nível do trabalho."</p></details>
+<details><summary>"Não tenho tempo para gravar vídeo."</summary><p>"Vocês não precisam gravar. No Completo, a equipe manda fotos e vídeos curtos do celular, com um roteiro simples, e eu cuido do resto. No Crescimento, eu mesmo gravo uma diária por mês."</p></details>
+<details><summary>"Posso mostrar obra de cliente grande?"</summary><p>"Só com a autorização do cliente, e nunca mostrando onde ficam câmeras e equipamentos de segurança. Esse cuidado é um diferencial para quem contrata."</p></details>
+<details><summary>"Dá um desconto?"</summary><p>"Já tem 15% de desconto na identidade por contratar o mensal. Se o valor está pesado, o caminho A é a forma de começar menor. Dá para ajustar o pacote, mas sem perder qualidade."</p></details>
+</div>
+
+<!-- DEPOIS -->
+<div class="view" id="v-depois">
+<h2>Depois da reunião</h2>
+<h3>Próximos passos, em ordem</h3>
+<div class="card"><ol style="margin:0;padding-left:20px"><li>Mandar o resumo por WhatsApp no mesmo dia.</li><li>Se fecharam: contrato completo, entrada e início da identidade.</li><li>Receber logos, fotos, selo e história, e atualizar o site.</li><li>Entregar o modelo de orçamento com a marca na primeira semana.</li><li>Cotar e imprimir o brinde (cartões e papel timbrado).</li></ol></div>
+<h3>Mensagem pronta</h3>
+<pre>Denise e [nome do sócio], obrigado pela reunião de hoje! Resumo:
+
+✅ Entregue: site no ar (advmtech.com.br) e 4 e-mails profissionais.
+📌 Preciso de vocês: logos das empresas, fotos (de vocês e das obras), selo oficial da Intelbras e o ano de fundação.
+💼 Proposta: 3 caminhos (apresentação enviada). Valores válidos por 15 dias.
+
+Qualquer ajuste no site, é só me mandar por aqui nos próximos 30 dias. Abraço!</pre>
+<h3>Pontos de atenção</h3>
+<div class="note"><ul>
+<li><b>Valores são estimativas</b>. A renovação da hospedagem (cerca de R$ 439/ano) é estimativa da HostGator.</li>
+<li><b>HostGator:</b> a conta está no seu e-mail. Passe para um e-mail da ADVM e encerre o chamado 10974.</li>
+<li><b>Autorização:</b> clientes só como ela autorizou. Telefônica, Brinks, Conductor e Siri não foram autorizados.</li>
+<li><b>Segurança:</b> nunca mostre posição de câmeras, plantas ou fragilidades de clientes.</li>
+<li><b>Intelbras:</b> só o selo oficial, sem o nome no perfil ou no e-mail, sem comparar com outras marcas e sem prometer garantia em nome deles.</li>
+<li><b>Contrato:</b> peça revisão de um advogado antes de assinar valores altos.</li></ul></div>
+</div>
+</div>
+
+<div class="bar" id="bar"><div class="bar__in"><button class="sec" id="prev">◀ Voltar</button><div class="mid"><b id="stn"></b><span id="stt"></span></div><button id="next">Próximo ▶</button></div></div>
+
 <script>
-const K="advm-roteiro-reuniao-v2";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-document.querySelectorAll('.chk input').forEach((c,i)=>{c.checked=!!s[i];c.addEventListener('change',()=>{s[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});
+const K="advm-roteiro-reuniao-v3";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const views=["antes","passos","precos","obj","depois"];
+const steps=[...document.querySelectorAll(".step")];
+const titles=steps.map(x=>x.querySelector("h2").textContent);
+function show(v){
+  if(!views.includes(v))v="antes";s.v=v;save();
+  views.forEach(x=>document.getElementById("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.getElementById("bar").classList.toggle("on",v==="passos");
+  window.scrollTo(0,0);
+}
+function goStep(i){
+  i=Math.max(0,Math.min(steps.length-1,i));s.i=i;save();
+  steps.forEach((x,k)=>x.classList.toggle("on",k===i));
+  document.getElementById("stn").textContent="Passo "+(i+1)+" de "+steps.length;
+  document.getElementById("stt").textContent=titles[i].replace(/^\d+\.\s*/,"");
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===steps.length-1;
+  document.getElementById("prog").style.width=((i+1)/steps.length*100)+"%";
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+document.getElementById("prev").onclick=()=>goStep((s.i||0)-1);
+document.getElementById("next").onclick=()=>goStep((s.i||0)+1);
+document.querySelectorAll(".chk input").forEach((c,i)=>{c.checked=!!s["c"+i];c.addEventListener("change",()=>{s["c"+i]=c.checked;save()})});
+const nt=document.getElementById("notas");nt.value=s.notas||"";nt.addEventListener("input",()=>{s.notas=nt.value;save()});
+goStep(s.i||0);show(s.v||"antes");
 </script>
 </body>
 </html>
