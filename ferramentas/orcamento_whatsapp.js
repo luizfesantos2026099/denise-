@@ -10,9 +10,9 @@ const OUT = __dirname + '/../orcamento/whatsapp/';
 fs.mkdirSync(OUT, { recursive: true });
 
 const brl = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
-const V = { ident: 8500, desc: 0.15, presenca: 4500, mensal: 8500, meses: 6, ida: 400, diaria: 900, site: 1400, data: '09/12/2026', validade: 15 };
+const V = { ident: 8500, desc: 0.15, presenca: 4500, inpi: 1800, mensal: 8500, meses: 6, ida: 400, diaria: 900, site: 1400, data: '09/12/2026', validade: 15 };
 const identDesc = Math.round(V.ident * (1 - V.desc));
-const inicio = identDesc + V.presenca;
+const inicio = identDesc + V.presenca + V.inpi;
 const total6 = inicio + V.meses * V.mensal;
 
 const row = (t, d, v, strike) => `<div class="row"><div><b>${t}</b><span>${d}</span></div><div class="v">${strike ? `<em>${strike}</em>` : ''}${v}</div></div>`;
@@ -42,8 +42,9 @@ li:after{content:"";position:absolute;left:8px;top:23px;width:6px;height:11px;bo
  <h1>Proposta de investimento</h1><div class="sub">Identidade visual, Instagram e presença digital · ${V.data} · válida por ${V.validade} dias</div></div>
 
 <div class="sec"><div class="tag">1. Para começar · pagamento único</div>
- ${row('Identidade visual Profissional', 'Logo, manual de marca, cartão, papel timbrado, assinatura de e-mail, capas das redes, arte de uniforme e adesivo e <b style="display:inline;font:600 27px Inter;color:#effaf2">modelo de orçamento e proposta com a sua marca</b>', brl(identDesc), '<s>' + brl(V.ident) + '</s> · ' + Math.round(V.desc * 100) + '% de desconto')}
+ ${row('Identidade visual Profissional', 'Logo, manual de marca, cartão, papel timbrado, assinatura de e-mail, capas das redes, arte de uniforme e adesivo, <b style="display:inline;font:600 27px Inter;color:#effaf2">modelo de orçamento e proposta com a sua marca</b>, arquivos editáveis e licença das fontes (livres para uso comercial)', brl(identDesc), '<s>' + brl(V.ident) + '</s> · ' + Math.round(V.desc * 100) + '% de desconto')}
  ${row('Presença digital', 'Perfis no Instagram, LinkedIn, Google e WhatsApp Business, Google Analytics e Search Console, plano de 90 dias', brl(V.presenca))}
+ ${row('Registro da marca no INPI', 'Busca de viabilidade, preparo e protocolo do pedido de registro. As taxas oficiais do INPI ficam à parte e são pagas direto ao INPI.', brl(V.inpi))}
  ${row('Brinde', 'Cartões de visita e papel timbrado já impressos e entregues', 'incluso')}
  <div class="tot"><span>Total para começar</span><b>${brl(inicio)}</b></div>
  <div class="note">Entrada de 50% (${brl(inicio / 2)}) e 50% na entrega. O site (${brl(V.site)}) já está entregue e aprovado.</div></div>
@@ -58,7 +59,8 @@ li:after{content:"";position:absolute;left:8px;top:23px;width:6px;height:11px;bo
 
 <div class="sec"><div class="cond">
  <div><b>Pagamento</b>Pix ou transferência</div><div><b>Prazo da identidade</b>Cerca de 3 semanas após o envio do material</div>
- <div><b>Aprovações</b>Textos e posts em até 2 dias úteis</div><div><b>Resultados</b>Medimos e mostramos todo mês. Não prometemos número de pedidos.</div></div></div>
+ <div><b>Aprovações</b>Textos e posts em até 2 dias úteis</div><div><b>Resultados</b>Medimos e mostramos todo mês. Não prometemos número de pedidos.</div>
+ <div><b>Registro da marca</b>Quem decide a concessão é o INPI; não garantimos o resultado.</div><div><b>Direitos</b>Os direitos de uso da marca passam para a ADVM após o pagamento final.</div></div></div>
 
 <div class="foot"><div>Luiz Fernando<br>Preparado para a ADVM tecnologia</div><div class="cta">Para aprovar, é só responder.</div></div>
 </body></html>`;
