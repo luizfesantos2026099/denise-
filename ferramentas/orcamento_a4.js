@@ -39,7 +39,7 @@ body{width:1080px;background:#effaf2;color:#0c2415;font-family:Inter,sans-serif;
 .c h3{font:500 38px/1 Outfit;margin:0 0 6px}.c .sb{color:#3f644a;font-size:20px;margin-bottom:18px}
 .c .lb{font:700 14px Inter;letter-spacing:.12em;color:#058a2b;text-transform:uppercase;margin-top:6px}
 .c .pr{font:600 44px/1.05 Outfit;margin:2px 0 4px}.c .pr small{font:400 20px Inter;color:#3f644a}
-.c .pr.m{color:#058a2b;margin-bottom:14px}
+.c .pr.m{color:#058a2b;margin-bottom:4px}.mn{font:500 18px Inter;color:#3f644a;margin-bottom:12px}.c.rec .mn{color:#a8cdb6}
 ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid #e3f3e8;padding-top:14px}li{display:flex;gap:10px;font-size:19.5px;line-height:1.3;padding:5px 0}li span{flex:1}.ck{width:22px;height:22px;flex:none;margin-top:1px}
 li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:none}
 .six{margin-top:auto;padding-top:16px}.six div{background:#e8f7ed;border-radius:14px;padding:12px 14px;font-size:18px;color:#3f644a}.six b{display:block;font:600 28px Outfit;color:#0c2415}
@@ -75,17 +75,17 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <div class="grid">
  <div class="c"><h3>Essencial</h3><div class="sb">Para começar com uma marca profissional</div>
   <div class="lb">Para começar</div><div class="pr">${brl(V.essencial)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
   <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 8 posts por mês e perfil do Google')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
 
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
   <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
 
  <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
   <ul>${li('Tudo do plano Completo')}${li('20 posts e 6 vídeos curtos (Reels) por mês')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
@@ -104,6 +104,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Funil: origem dos clientes mapeada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Relatório mensal</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Contrato mínimo</td><td>6 meses</td><td>6 meses</td><td class="r">6 meses</td></tr>
 <tr class="pr"><td>Para começar</td><td>${brl(V.essencial)}</td><td>${brl(inicioPro)}</td><td class="r">${brl(inicioPro)}</td></tr>
 <tr class="pr"><td>Todo mês</td><td>${brl(V.presencaMes)}</td><td>${brl(V.completoMes)}</td><td class="r">${brl(V.cresMes)}</td></tr>
 </table></div>
