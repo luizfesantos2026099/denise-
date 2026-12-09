@@ -47,6 +47,19 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 .c.rec .sb,.c.rec .pr small{color:#a8cdb6}.c.rec .lb{color:#5be887}.c.rec .pr.m{color:#5be887}.c.rec ul{border-color:#1a3a28}.c.rec .six div{background:#0f2a18;color:#a8cdb6}.c.rec .six b{color:#effaf2}
 .tag{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#06cc3e;color:#07120b;font:700 19px Inter;letter-spacing:.1em;padding:8px 22px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
 .hi{background:#0f2a18;border:1px solid #06cc3e;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:20px;line-height:1.3;color:#d2f3dc}.hi b{color:#5be887}
+.cmp{margin:34px 40px 0;background:#fff;border-radius:26px;padding:28px 24px 14px;box-shadow:0 8px 24px #0c241512}
+.cmp h2{font:500 36px Outfit;margin:0 0 4px 8px}.cmp .s{color:#3f644a;font-size:21px;margin:0 0 18px 8px}
+.cmp table{width:100%;border-collapse:collapse;font-size:20px}.cmp th{font:600 22px Outfit;padding:10px 6px;text-align:center}.cmp th:first-child{text-align:left}
+.cmp th.r{background:#07120b;color:#5be887;border-radius:16px 16px 0 0}.cmp td.r{background:#07120b;color:#effaf2}.cmp tr:last-child td.r{border-radius:0 0 16px 16px}
+.cmp td{padding:11px 6px;border-top:1px solid #e3f3e8;text-align:center;color:#27472f}.cmp td:first-child{text-align:left;color:#0c2415;font-weight:500;width:34%}.cmp td.r{border-top-color:#1a3a28}
+.cmp .y{color:#06cc3e;font:700 26px Inter}.cmp .n{color:#a8c4b2}.cmp .v{font:600 22px Outfit}.cmp tr.pr td{font:600 22px Outfit;background:#e8f7ed}.cmp tr.pr td.r{background:#0f2a18;color:#5be887}
+.fun{margin:26px 40px 0;background:#07120b;color:#effaf2;border-radius:26px;padding:34px 36px;box-shadow:0 0 0 3px #06cc3e}
+.fun h2{font:500 40px/1.1 Outfit;margin:0 0 8px}.fun h2 span{color:#5be887}.fun .s{color:#a8cdb6;font-size:22px;margin:0 0 22px}
+.stack{display:grid;grid-template-columns:1fr auto;gap:10px 20px;font-size:23px;align-items:center}.stack .a{color:#d2f3dc}.stack .b{font:600 25px Outfit;text-align:right}
+.stack .line{grid-column:1/3;border-top:1px dashed #1a3a28;margin:4px 0}
+.stack .big{font:500 27px Outfit;color:#effaf2}.stack .bigv{font:600 46px Outfit;color:#5be887;text-align:right}
+.fun .why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:26px}.fun .why div{background:#0f2a18;border-radius:16px;padding:16px 16px;font-size:19px;line-height:1.3;color:#d2f3dc}.fun .why b{display:block;font:500 23px Outfit;color:#5be887;margin-bottom:4px}
+.fun .gain{margin-top:20px;font-size:23px;color:#effaf2;border-left:5px solid #06cc3e;padding-left:16px;line-height:1.35}
 .note{margin:26px 56px 0;background:#fff;border-radius:22px;padding:22px 28px;font-size:21px;color:#27472f;box-shadow:0 8px 24px #0c241512}
 .cond{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 26px;margin:26px 56px 0;background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 8px 24px #0c241512}
 .cond small{display:block;font:700 15px Inter;letter-spacing:.12em;color:#058a2b;text-transform:uppercase;margin-bottom:4px}.cond div{font-size:20px;color:#27472f;line-height:1.3}
@@ -62,22 +75,50 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="c"><h3>Essencial</h3><div class="sb">Para começar com uma marca profissional</div>
   <div class="lb">Para começar</div><div class="pr">${brl(V.essencial)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div>
-  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 8 posts por mês e perfil do Google')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul>
-  <div class="six"><div>Em ${V.meses} meses<b>${brl(tot(V.essencial, V.presencaMes))}</b></div></div></div>
+  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 8 posts por mês e perfil do Google')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
 
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div>
-  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}</ul>
-  <div class="six"><div>Em ${V.meses} meses<b>${brl(tot(inicioPro, V.completoMes))}</b></div></div></div>
+  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}${no('Sem gravação presencial: fotos e vídeos curtos vêm do celular da equipe da ADVM')}</ul></div>
 
  <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
-  <ul>${li('Tudo do plano Completo')}${li('20 posts por mês e mais vídeos')}${li('Funil de contatos e gestão de anúncios')}${li('Relatório mensal de visitas e pedidos')}</ul>
-  <div class="six"><div>Em ${V.meses} meses<b>${brl(tot(inicioPro, V.cresMes))}</b></div></div></div>
+  <ul>${li('Tudo do plano Completo')}${li('20 posts por mês e mais vídeos')}${li('Funil de contatos e gestão de anúncios')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
+
+<div class="cmp"><h2>Compare os três caminhos</h2><div class="s">O que cada um entrega, lado a lado.</div>
+<table><tr><th></th><th>Essencial</th><th>Completo</th><th class="r">Crescimento</th></tr>
+<tr><td>Identidade visual</td><td>Essencial</td><td>Profissional</td><td class="r">Profissional</td></tr>
+<tr><td>Manual de marca e papelaria</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Registro da marca no INPI</td><td>opcional</td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Brinde impresso</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Presença digital e Analytics</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Redes sociais</td><td>1 rede</td><td>Instagram e LinkedIn</td><td class="r">Instagram e LinkedIn</td></tr>
+<tr><td>Posts por mês</td><td>8</td><td>12</td><td class="r">20</td></tr>
+<tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">mais vídeos</td></tr>
+<tr><td>Gravações presenciais em SP</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r">2 por mês</td></tr>
+<tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Funil de contatos</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Relatório mensal</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr class="pr"><td>Para começar</td><td>${brl(V.essencial)}</td><td>${brl(inicioPro)}</td><td class="r">${brl(inicioPro)}</td></tr>
+<tr class="pr"><td>Todo mês</td><td>${brl(V.presencaMes)}</td><td>${brl(V.completoMes)}</td><td class="r">${brl(V.cresMes)}</td></tr>
+</table></div>
+
+<div class="fun"><h2>Por que o <span>Crescimento</span> vale mais que a soma das partes</h2>
+<div class="s">Com os nossos próprios valores avulsos:</div>
+<div class="stack">
+ <div class="a">Plano Completo</div><div class="b">${brl(V.completoMes)}</div>
+ <div class="a">${V.idas} gravações presenciais avulsas (${V.idas} × ${brl(V.cresDiaria2 + V.ida)}, com deslocamento)</div><div class="b">${brl(V.idas * (V.cresDiaria2 + V.ida))}</div>
+ <div class="line"></div>
+ <div class="a">Completo + 2 gravações, contratados separados</div><div class="b">${brl(V.completoMes + V.idas * (V.cresDiaria2 + V.ida))}</div>
+ <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil de contatos, 8 posts a mais por mês e mais vídeos</div><div class="b" style="color:#5be887">incluso</div>
+ <div class="line"></div>
+ <div class="big">Crescimento, tudo junto</div><div class="bigv">${brl(V.cresMes)}</div></div>
+<div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, mais posts e mais vídeos.</div>
+<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por quem entende de marca, nas suas obras e com autorização.</div><div><b>Constância</b>20 posts por mês e vídeos: a ADVM aparece toda semana, sem depender da equipe.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
 
 <div class="note">Valores para começar sem o site (${brl(V.site)}, já entregue e aprovado). Entrada de 50% no início (${brl(inicioPro / 2)} nos caminhos Completo e Crescimento) e o restante na entrega. Taxas oficiais do INPI à parte, pagas direto ao INPI. Verba de anúncios à parte. Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento.</div>
 
