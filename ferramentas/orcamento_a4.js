@@ -58,6 +58,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 .stack{display:grid;grid-template-columns:1fr auto;gap:10px 20px;font-size:23px;align-items:center}.stack .a{color:#d2f3dc}.stack .b{font:600 25px Outfit;text-align:right}
 .stack .line{grid-column:1/3;border-top:1px dashed #1a3a28;margin:4px 0}
 .stack .big{font:500 27px Outfit;color:#effaf2}.stack .bigv{font:600 46px Outfit;color:#5be887;text-align:right}
+.map{margin-top:26px}.map h3{font:500 28px Outfit;margin:0 0 12px;color:#effaf2}.map .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.map .steps div{background:#0f2a18;border-radius:16px;padding:14px;font-size:18px;line-height:1.3;color:#d2f3dc}.map .steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#06cc3e;color:#07120b;font:700 17px Inter;font-style:normal;margin-bottom:8px}
 .fun .why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:26px}.fun .why div{background:#0f2a18;border-radius:16px;padding:16px 16px;font-size:19px;line-height:1.3;color:#d2f3dc}.fun .why b{display:block;font:500 23px Outfit;color:#5be887;margin-bottom:4px}
 .fun .gain{margin-top:20px;font-size:23px;color:#effaf2;border-left:5px solid #06cc3e;padding-left:16px;line-height:1.35}
 .note{margin:26px 56px 0;background:#fff;border-radius:22px;padding:22px 28px;font-size:21px;color:#27472f;box-shadow:0 8px 24px #0c241512}
@@ -80,13 +81,13 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div>
-  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}${no('Sem gravação presencial: fotos e vídeos curtos vêm do celular da equipe da ADVM')}</ul></div>
+  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
 
  <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
-  <ul>${li('Tudo do plano Completo')}${li('20 posts por mês e mais vídeos')}${li('Funil de contatos e gestão de anúncios')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
+  <ul>${li('Tudo do plano Completo')}${li('20 posts por mês e mais vídeos')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
 
 <div class="cmp"><h2>Compare os três caminhos</h2><div class="s">O que cada um entrega, lado a lado.</div>
@@ -101,7 +102,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">mais vídeos</td></tr>
 <tr><td>Gravações presenciais em SP</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r">2 por mês</td></tr>
 <tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
-<tr><td>Funil de contatos</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Funil: origem dos clientes mapeada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Relatório mensal</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr class="pr"><td>Para começar</td><td>${brl(V.essencial)}</td><td>${brl(inicioPro)}</td><td class="r">${brl(inicioPro)}</td></tr>
 <tr class="pr"><td>Todo mês</td><td>${brl(V.presencaMes)}</td><td>${brl(V.completoMes)}</td><td class="r">${brl(V.cresMes)}</td></tr>
@@ -114,13 +115,15 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="a">${V.idas} gravações presenciais avulsas (${V.idas} × ${brl(V.cresDiaria2 + V.ida)}, com deslocamento)</div><div class="b">${brl(V.idas * (V.cresDiaria2 + V.ida))}</div>
  <div class="line"></div>
  <div class="a">Completo + 2 gravações, contratados separados</div><div class="b">${brl(V.completoMes + V.idas * (V.cresDiaria2 + V.ida))}</div>
- <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil de contatos, 8 posts a mais por mês e mais vídeos</div><div class="b" style="color:#5be887">incluso</div>
+ <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, 8 posts a mais por mês e mais vídeos</div><div class="b" style="color:#5be887">incluso</div>
  <div class="line"></div>
  <div class="big">Crescimento, tudo junto</div><div class="bigv">${brl(V.cresMes)}</div></div>
 <div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, mais posts e mais vídeos.</div>
-<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por quem entende de marca, nas suas obras e com autorização.</div><div><b>Constância</b>20 posts por mês e vídeos: a ADVM aparece toda semana, sem depender da equipe.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
+<div class="map"><h3>Como mapeamos de onde vêm os clientes</h3><div class="steps">
+<div><i>1</i>Link com origem na bio do Instagram e nos anúncios</div><div><i>2</i>O site mede visitas e cliques no WhatsApp (Google Analytics)</div><div><i>3</i>O formulário pergunta "como conheceu a ADVM?"</div><div><i>4</i>Relatório mensal mostra o que trouxe pedidos</div></div></div>
+<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por nós, nas suas obras e com autorização do cliente.</div><div><b>Sem equipe de marketing</b>A gente grava e publica por vocês: 20 posts por mês e vídeos, sem depender de ninguém aí dentro.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
 
-<div class="note">Valores para começar sem o site (${brl(V.site)}, já entregue e aprovado). Entrada de 50% no início (${brl(inicioPro / 2)} nos caminhos Completo e Crescimento) e o restante na entrega. Taxas oficiais do INPI à parte, pagas direto ao INPI. Verba de anúncios à parte. Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento.</div>
+<div class="note">Valores para começar sem o site (${brl(V.site)}, já entregue e aprovado). Entrada de 50% no início (${brl(inicioPro / 2)} nos caminhos Completo e Crescimento) e o restante na entrega. Taxas oficiais do INPI à parte, pagas direto ao INPI. A verba de anúncios (o valor pago ao Instagram e ao Google) é à parte, paga direto pela ADVM. Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento.</div>
 
 <div class="cond">
  <div><small>Pagamento</small>Pix ou transferência. Mensal todo dia 5, contrato mínimo de ${V.meses} meses</div>
