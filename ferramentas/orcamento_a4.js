@@ -87,7 +87,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
-  <ul>${li('Tudo do plano Completo')}${li('20 posts por mês e mais vídeos')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
+  <ul>${li('Tudo do plano Completo')}${li('20 posts e 6 vídeos curtos (Reels) por mês')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
 
 <div class="cmp"><h2>Compare os três caminhos</h2><div class="s">O que cada um entrega, lado a lado.</div>
@@ -99,7 +99,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Presença digital e Analytics</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Redes sociais</td><td>1 rede</td><td>Instagram e LinkedIn</td><td class="r">Instagram e LinkedIn</td></tr>
 <tr><td>Posts por mês</td><td>8</td><td>12</td><td class="r">20</td></tr>
-<tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">mais vídeos</td></tr>
+<tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">6</td></tr>
 <tr><td>Gravações presenciais em SP</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r">2 por mês</td></tr>
 <tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Funil: origem dos clientes mapeada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
@@ -115,13 +115,13 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="a">${V.idas} gravações presenciais avulsas (${V.idas} × ${brl(V.cresDiaria2 + V.ida)}, com deslocamento)</div><div class="b">${brl(V.idas * (V.cresDiaria2 + V.ida))}</div>
  <div class="line"></div>
  <div class="a">Completo + 2 gravações, contratados separados</div><div class="b">${brl(V.completoMes + V.idas * (V.cresDiaria2 + V.ida))}</div>
- <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, 8 posts a mais por mês e mais vídeos</div><div class="b" style="color:#5be887">incluso</div>
+ <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, 8 posts e 4 vídeos a mais por mês</div><div class="b" style="color:#5be887">incluso</div>
  <div class="line"></div>
  <div class="big">Crescimento, tudo junto</div><div class="bigv">${brl(V.cresMes)}</div></div>
-<div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, mais posts e mais vídeos.</div>
+<div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, 8 posts e 4 vídeos a mais.</div>
 <div class="map"><h3>Como mapeamos de onde vêm os clientes</h3><div class="steps">
 <div><i>1</i>Link com origem na bio do Instagram e nos anúncios</div><div><i>2</i>O site mede visitas e cliques no WhatsApp (Google Analytics)</div><div><i>3</i>O formulário pergunta "como conheceu a ADVM?"</div><div><i>4</i>Relatório mensal mostra o que trouxe pedidos</div></div></div>
-<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por nós, nas suas obras e com autorização do cliente.</div><div><b>Sem equipe de marketing</b>A gente grava e publica por vocês: 20 posts por mês e vídeos, sem depender de ninguém aí dentro.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
+<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por nós, nas suas obras e com autorização do cliente.</div><div><b>Sem equipe de marketing</b>A gente grava e publica por vocês: 20 posts e 6 vídeos por mês, sem depender de ninguém aí dentro.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
 
 <div class="note">Valores para começar sem o site (${brl(V.site)}, já entregue e aprovado). Entrada de 50% no início (${brl(inicioPro / 2)} nos caminhos Completo e Crescimento) e o restante na entrega. Taxas oficiais do INPI à parte, pagas direto ao INPI. A verba de anúncios (o valor pago ao Instagram e ao Google) é à parte, paga direto pela ADVM. Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento.</div>
 
