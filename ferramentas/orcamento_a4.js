@@ -76,12 +76,12 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="c"><h3>Essencial</h3><div class="sb">Para começar com uma marca profissional</div>
   <div class="lb">Para começar</div><div class="pr">${brl(V.essencial)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
-  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 8 posts por mês e perfil do Google')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
+  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 12 posts por mês (3 por semana) e perfil do Google')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
 
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
-  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 12 posts e 2 vídeos por mês, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
+  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 16 posts e 2 vídeos por mês, cada post nas duas redes, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
 
  <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
@@ -98,7 +98,7 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Brinde impresso</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Presença digital e Analytics</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Redes sociais</td><td>1 rede</td><td>Instagram e LinkedIn</td><td class="r">Instagram e LinkedIn</td></tr>
-<tr><td>Posts por mês</td><td>8</td><td>12</td><td class="r">20</td></tr>
+<tr><td>Posts por mês</td><td>12</td><td>16</td><td class="r">20</td></tr>
 <tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">6</td></tr>
 <tr><td>Gravações presenciais em SP</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r">2 por mês</td></tr>
 <tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
@@ -116,10 +116,10 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="a">${V.idas} gravações presenciais avulsas (${V.idas} × ${brl(V.cresDiaria2 + V.ida)}, com deslocamento)</div><div class="b">${brl(V.idas * (V.cresDiaria2 + V.ida))}</div>
  <div class="line"></div>
  <div class="a">Completo + 2 gravações, contratados separados</div><div class="b">${brl(V.completoMes + V.idas * (V.cresDiaria2 + V.ida))}</div>
- <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, 8 posts e 4 vídeos a mais por mês</div><div class="b" style="color:#5be887">incluso</div>
+ <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, 4 posts e 4 vídeos a mais por mês</div><div class="b" style="color:#5be887">incluso</div>
  <div class="line"></div>
  <div class="big">Crescimento, tudo junto</div><div class="bigv">${brl(V.cresMes)}</div></div>
-<div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, 8 posts e 4 vídeos a mais.</div>
+<div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, 4 posts e 4 vídeos a mais.</div>
 <div class="map"><h3>Como mapeamos de onde vêm os clientes</h3><div class="steps">
 <div><i>1</i>Link com origem na bio do Instagram e nos anúncios</div><div><i>2</i>O site mede visitas e cliques no WhatsApp (Google Analytics)</div><div><i>3</i>O formulário pergunta "como conheceu a ADVM?"</div><div><i>4</i>Relatório mensal mostra o que trouxe pedidos</div></div></div>
 <div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por nós, nas suas obras e com autorização do cliente.</div><div><b>Sem equipe de marketing</b>A gente grava e publica por vocês: 20 posts e 6 vídeos por mês, sem depender de ninguém aí dentro.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
