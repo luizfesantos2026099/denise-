@@ -33,7 +33,7 @@ body{width:1080px;background:#effaf2;color:#0c2415;font-family:Inter,sans-serif;
 .hd h1{font:500 76px/1.02 Outfit;margin:30px 0 10px}.hd p{color:#a8cdb6;font-size:28px;margin:0}
 .meta{display:flex;margin:-44px 56px 0;position:relative;background:#fff;border-radius:22px;box-shadow:0 12px 32px #0c241520;overflow:hidden}
 .meta div{flex:1;padding:20px 24px;border-right:1px solid #dcefe2}.meta div:last-child{border:0;flex:1.6}.meta small{display:block;font:700 15px Inter;letter-spacing:.12em;color:#058a2b;text-transform:uppercase;margin-bottom:4px}.meta b{font:500 25px Outfit}
-.intro{margin:34px 56px 0;font-size:25px;color:#27472f}
+.intro{margin:34px 56px 0;font-size:25px;color:#27472f}.strat{margin:22px 56px 0;background:#07120b;color:#d2f3dc;border-radius:22px;padding:24px 30px;font-size:25px;line-height:1.4;box-shadow:0 0 0 2px #06cc3e}.strat b{color:#5be887}
 .grid{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:18px;margin:30px 40px 0;align-items:stretch}
 .c{background:#fff;border-radius:26px;padding:30px 24px;box-shadow:0 8px 24px #0c241512;display:flex;flex-direction:column;position:relative}
 .c h3{font:500 38px/1 Outfit;margin:0 0 6px}.c .sb{color:#3f644a;font-size:20px;margin-bottom:18px}
@@ -71,24 +71,25 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  ${img('logo-horizontal-fundo-escuro.svg', 'height:92px;display:block')}
  <h1>Orçamento</h1><p>Identidade visual, presença digital e Instagram</p></div>
 <div class="meta"><div><small>Orçamento nº</small><b>${V.num}</b></div><div><small>Data</small><b>${V.data}</b></div><div><small>Válido até</small><b>${V.ate}</b></div><div><small>Para</small><b>ADVM tecnologia</b></div></div>
-<div class="intro">Três caminhos para a ADVM. O do meio entrega a marca completa; o da direita é o que eu recomendo, com gravações presenciais todo mês.</div>
+<div class="intro">Apresentamos três caminhos para a ADVM tecnologia. O plano Completo entrega a marca completa; o plano Crescimento, que recomendamos, inclui gravações presenciais todos os meses.</div>
+<div class="strat"><b>Conteúdo estratégico, do roteiro à publicação.</b> Cada vídeo, post e carrossel é planejado com objetivo, público e mensagem definidos. <b>Nada é publicado por acaso.</b></div>
 
 <div class="grid">
  <div class="c"><h3>Essencial</h3><div class="sb">Para começar com uma marca profissional</div>
   <div class="lb">Para começar</div><div class="pr">${brl(V.essencial)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
-  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 12 posts por mês (3 por semana) e perfil do Google')}${li('Relatório simples de uma página por mês')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
+  <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social: 12 posts e carrosséis por mês (3 por semana), com planejamento estratégico')}${li('Perfil do Google')}${li('Relatório simples de uma página por mês')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
 
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
-  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 16 posts e 2 vídeos por mês, cada post nas duas redes, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
+  <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 16 posts e carrosséis por mês, cada peça publicada nas duas redes')}${li('2 vídeos por mês, com edição profissional completa: roteiro, corte, legendas, capa e trilha')}${li('Planejamento estratégico do conteúdo e relatório mensal')}${no('Sem gravação presencial: as fotos e os vídeos curtos são fornecidos pela ADVM (celular)')}</ul></div>
 
- <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
+ <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com nossa equipe em obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
   <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
-  <ul>${li('Tudo do plano Completo')}${li('20 posts e 6 vídeos curtos (Reels) por mês')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Planilha de acompanhamento: do pedido até a obra fechada')}${li('Stories toda semana')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
+  <ul>${li('Tudo do plano Completo')}${li('20 posts e carrosséis por mês, todos estratégicos')}${li('6 vídeos curtos (Reels) por mês, com edição profissional completa: roteiro, captação, corte, legendas, capa e trilha')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Planilha de acompanhamento: do pedido até a obra fechada')}${li('Stories semanais')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
 
 <div class="cmp"><h2>Compare os três caminhos</h2><div class="s">O que cada um entrega, lado a lado.</div>
@@ -99,11 +100,13 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Brinde impresso</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Presença digital e Analytics</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Redes sociais</td><td>1 rede</td><td>Instagram e LinkedIn</td><td class="r">Instagram e LinkedIn</td></tr>
-<tr><td>Posts por mês</td><td>12</td><td>16</td><td class="r">20</td></tr>
+<tr><td>Posts e carrosséis por mês</td><td>12</td><td>16</td><td class="r">20</td></tr>
 <tr><td>Vídeos por mês</td><td><span class="n">–</span></td><td>2</td><td class="r">6</td></tr>
+<tr><td>Edição profissional de vídeos</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Planejamento estratégico do conteúdo</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Gravações presenciais em SP</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r">2 por mês</td></tr>
 <tr><td>Gestão de anúncios</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
-<tr><td>Stories toda semana</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
+<tr><td>Stories semanais</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Funil: origem dos clientes mapeada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Planilha: do pedido à obra fechada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Relatório mensal</td><td>simples</td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
@@ -119,29 +122,29 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <div class="a">${V.idas} gravações presenciais avulsas (${V.idas} × ${brl(V.cresDiaria2 + V.ida)}, com deslocamento)</div><div class="b">${brl(V.idas * (V.cresDiaria2 + V.ida))}</div>
  <div class="line"></div>
  <div class="a">Completo + 2 gravações, contratados separados</div><div class="b">${brl(V.completoMes + V.idas * (V.cresDiaria2 + V.ida))}</div>
- <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, planilha até a obra fechada, stories semanais, 4 posts e 4 vídeos a mais por mês</div><div class="b" style="color:#5be887">incluso</div>
+ <div class="a"><b style="color:#5be887">Mais, no Crescimento:</b> gestão de anúncios, funil com a origem dos clientes mapeada, planilha até a obra fechada, stories semanais, 4 posts e 4 vídeos a mais por mês, todos com edição profissional</div><div class="b" style="color:#5be887">incluso</div>
  <div class="line"></div>
  <div class="big">Crescimento, tudo junto</div><div class="bigv">${brl(V.cresMes)}</div></div>
 <div class="gain">Por <b>${brl(V.cresMes - V.completoMes - V.idas * (V.cresDiaria2 + V.ida))} a mais por mês</b> do que Completo + 2 gravações avulsas, a ADVM ganha anúncios, funil, 4 posts e 4 vídeos a mais.</div>
 <div class="map"><h3>Como mapeamos de onde vêm os clientes</h3><div class="steps">
 <div><i>1</i>Link com origem na bio do Instagram e nos anúncios</div><div><i>2</i>O site mede visitas e cliques no WhatsApp (Google Analytics)</div><div><i>3</i>O formulário pergunta "como conheceu a ADVM?"</div><div><i>4</i>Relatório mensal mostra o que trouxe pedidos</div></div></div>
-<div class="why"><div><b>Obra de verdade</b>Fotos e vídeos gravados por nós, nas suas obras e com autorização do cliente.</div><div><b>Sem equipe de marketing</b>A gente grava e publica por vocês: 20 posts e 6 vídeos por mês, sem depender de ninguém aí dentro.</div><div><b>Tudo medido</b>Relatório mensal de visitas e pedidos de orçamento. Você vê o que está funcionando.</div></div></div>
+<div class="why"><div><b>Captação em obra</b>Fotos e vídeos gravados e editados por nossa equipe, nas obras da ADVM e com autorização do cliente.</div><div><b>Sem equipe interna</b>Nós planejamos, gravamos, editamos e publicamos: 20 posts e carrosséis e 6 vídeos por mês, sem depender de uma equipe de marketing própria.</div><div><b>Resultados mensurados</b>Relatório mensal de visitas e pedidos de orçamento, para acompanhar o que está funcionando.</div></div></div>
 
 <div class="note">Valores para começar sem o site (${brl(V.site)}, já entregue e aprovado). Entrada de 50% no início (${brl(inicioPro / 2)} nos caminhos Completo e Crescimento) e o restante na entrega. Taxas oficiais do INPI à parte, pagas direto ao INPI. A verba de anúncios (o valor pago ao Instagram e ao Google) é à parte, paga direto pela ADVM. Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento.</div>
 
 <div class="two"><div class="bx"><h3>O que a ADVM fornece</h3><ul class="pl">
  <li>Logos, fotos e textos para a identidade e o site</li>
  <li>Acesso às contas: Instagram, LinkedIn, Google e anúncios (no nome da ADVM)</li>
- <li>Uma pessoa para aprovar os posts, em até 2 dias úteis</li>
+ <li>Um responsável pela aprovação do conteúdo, em até 2 dias úteis</li>
  <li>Agenda das obras para gravar, com autorização do cliente, e equipamento de proteção para entrar</li>
- <li>Resposta aos contatos que chegam pelo Instagram, site e WhatsApp</li>
- <li>Aviso de quais orçamentos fecharam, para a planilha do funil</li></ul></div>
+ <li>Atendimento aos contatos recebidos pelo Instagram, site e WhatsApp</li>
+ <li>Informação de quais orçamentos foram fechados, para a planilha do funil</li></ul></div>
  <div class="bx"><h3>Não está incluído</h3><ul class="pl">
  <li>Verba de anúncios (paga direto ao Instagram e ao Google)</li>
  <li>Taxas oficiais do INPI</li>
  <li>Gravação extra: ${brl(V.cresDiaria2)} + ${brl(V.ida)} de deslocamento</li>
  <li>Gravações fora da Grande São Paulo. A gravação não usada no mês não acumula</li>
- <li>Respostas a comentários e mensagens</li>
+ <li>Respostas a comentários e mensagens recebidas</li>
  <li>Mudanças grandes no site e produção física (uniforme, adesivo, fachada)</li></ul></div></div>
 
 <div class="cond">
