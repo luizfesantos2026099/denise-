@@ -9,14 +9,18 @@ const { chromium } = require('playwright');
 const src = fs.readFileSync(__dirname + '/mk.js', 'utf8');
 const head = src.slice(0, src.indexOf('const T=['));
 const { img, base, R } = new Function('require', 'process', head + '; return {img,base,brk,R,L};')(require, process);
-const IG = R + 'instagram/', NARR = __dirname + '/projecao-narracao/';
+const CURTA = process.argv.includes('--curta');   // versão curta (~50 s), narração em projecao-narracao-curta/c0..c6.wav
+const IG = R + 'instagram/', NARR = __dirname + (CURTA ? '/projecao-narracao-curta/' : '/projecao-narracao/');
+const TAG = CURTA ? '_projc' : '_proj';
+const durOf = f => parseFloat(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout);
 const U = f => 'file://' + f;
-const FPS = 30, DUR = 90.5;
+const FPS = 30;
+let DUR = 90.5, Z = 1, INTRO = { a: 1.0, b: 4.3 };
 // cenas: 0 abertura | 1 dezembro | 2 janeiro | 3 fevereiro | 4 março | 5 abril a junho | 6 fecho
-const SC = [[0, 8.7], [8.7, 24.8], [24.8, 36.6], [36.6, 49.2], [49.2, 63.6], [63.6, 74.9], [74.9, 90.5]];
-const NAR = [[0.6, 'n0'], [8.95, 'n1'], [25.07, 'n2'], [36.83, 'n3'], [49.45, 'n4'], [63.86, 'n5'], [75.11, 'n6']];
+let SC = [[0, 8.7], [8.7, 24.8], [24.8, 36.6], [36.6, 49.2], [49.2, 63.6], [63.6, 74.9], [74.9, 90.5]];
+let NAR = [[0.6, 'n0'], [8.95, 'n1'], [25.07, 'n2'], [36.83, 'n3'], [49.45, 'n4'], [63.86, 'n5'], [75.11, 'n6']];
 // momentos-chave (segundos)
-const K = {
+let K = {
   dez: { badge: 11.2, s: [13.5, 14.9, 19.4, 21.6] },
   jan: { c: 26.0, g1: 28.2, g2: 29.4, perfis: 31.2, cal: 32.6 },
   fev: { tile: 37.0, cnt: 39.4, ad: 41.9, nb: 44.5 },
@@ -24,27 +28,45 @@ const K = {
   abj: { ch: 64.0, it: [66.4, 67.4, 68.3, 69.3, 70.7], bar: [64.5, 73.0], done: 73.5 },
   fim: { road: 75.2, final: 78.4, plan: 83.2, cta: 85.0 },
 };
+if (CURTA) {
+  const names = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+  const D = names.map(n => durOf(NARR + n + '.wav'));
+  let t0 = 0.5; const st = [];
+  D.forEach(d => { st.push(t0); t0 += d + 0.35; });
+  NAR = st.map((x, i) => [x, names[i]]);
+  DUR = Math.ceil((st[6] + D[6] + 3.2) * 2) / 2;
+  SC = [[0, st[1] - 0.2]]; for (let i = 1; i <= 5; i++) SC.push([st[i] - 0.2, st[i + 1] - 0.2]); SC.push([st[6] - 0.2, DUR]);
+  Z = 0.6; INTRO = { a: 0.8, b: 2.0 };
+  K = {
+    dez: { badge: st[1] + 0.6, s: [st[1] + 3.8, st[1] + 4.6, st[1] + 5.4, st[1] + 6.2] },
+    jan: { c: st[2] + 0.4, g1: st[2] + 1.7, g2: st[2] + 2.5, perfis: st[2] + 3.4, cal: st[2] + 4.1 },
+    fev: { tile: st[3] + 0.3, cnt: st[3] + 2.9, ad: st[3] + 5.2, nb: st[3] + 6.4 },
+    mar: { rep: st[4] + 0.2, k1: st[4] + 1.9, k2: st[4] + 3.6, k3: st[4] + 4.8, bars: st[4] + 5.3, stamp: st[4] + 7.0, toast: st[4] + 7.8 },
+    abj: { ch: st[5] + 0.2, it: [st[5] + 0.9, st[5] + 1.4, st[5] + 1.9, st[5] + 2.4, st[5] + 2.9], bar: [st[5] + 0.4, st[5] + 4.6], done: st[5] + 4.8 },
+    fim: { road: st[6] + 60, final: st[6] - 0.1, plan: st[6] + 0.4, cta: st[6] + 1.5 },
+  };
+}
 
 /* ---------- eventos sonoros ---------- */
 const FX = [];
 const fx = (t, k) => FX.push({ t, k });
 SC.slice(1).forEach(([b]) => fx(b - 0.25, 'rush'));
-fx(1.95, 'thunk'); fx(4.6, 'pop'); fx(6.4, 'pop');
+fx(1.95, 'thunk'); fx(INTRO.b + 0.2, 'pop');
 fx(K.dez.badge, 'pop'); K.dez.s.forEach(t => { fx(t, 'click'); fx(t + 0.12, 'pop'); }); fx(K.dez.s[1] + 0.8, 'chime');
 fx(K.jan.c, 'pop'); fx(K.jan.g1 - 0.2, 'beep'); fx(K.jan.g1 + 0.6, 'shutter'); fx(K.jan.g2 - 0.2, 'beep'); fx(K.jan.g2 + 0.6, 'shutter');
-[0, .5, 1.0].forEach(d => { fx(K.jan.perfis + d, 'click'); fx(K.jan.perfis + d + .1, 'pop'); });
-for (let i = 0; i < 20; i++) fx(K.jan.cal + i * 0.13, 'tick'); fx(35.4, 'chime');
-for (let i = 0; i < 9; i++) fx(K.fev.tile + i * 0.45, 'pop');
-for (let i = 0; i < 12; i++) fx(K.fev.cnt + i * 0.15, 'tick'); fx(K.fev.ad - 0.3, 'rush'); fx(K.fev.ad + 0.1, 'ping'); fx(K.fev.nb, 'chime');
+[0, .5, 1.0].forEach(d => { fx(K.jan.perfis + d * Z, 'click'); fx(K.jan.perfis + d * Z + .1, 'pop'); });
+for (let i = 0; i < 20; i++) fx(K.jan.cal + i * 0.13 * Z, 'tick'); fx(K.jan.cal + 20 * 0.13 * Z, 'chime');
+for (let i = 0; i < 9; i++) fx(K.fev.tile + i * 0.45 * Z, 'pop');
+for (let i = 0; i < 12; i++) fx(K.fev.cnt + i * 0.15 * Z, 'tick'); fx(K.fev.ad - 0.3, 'rush'); fx(K.fev.ad + 0.1, 'ping'); fx(K.fev.nb, 'chime');
 fx(K.mar.rep, 'pop');
-for (let i = 0; i < 14; i++) fx(K.mar.k1 + i * 0.13, 'tick');
-for (let i = 0; i < 10; i++) fx(K.mar.k2 + i * 0.13, 'tick');
-fx(K.mar.k3, 'pop'); for (let i = 0; i < 8; i++) fx(K.mar.k3 + .2 + i * 0.13, 'tick');
-[0, .5, 1.0, 1.5].forEach(d => fx(K.mar.bars + d, 'rush')); fx(K.mar.stamp, 'chime'); fx(K.mar.toast, 'ding');
-[0, .4, .8].forEach(d => fx(K.abj.ch + d, 'click')); K.abj.it.forEach(t => { fx(t, 'tick'); fx(t + .05, 'pop'); }); fx(K.abj.done, 'chime');
-for (let i = 0; i < 7; i++) fx(K.fim.road + i * 0.35, 'click');
+for (let i = 0; i < 14; i++) fx(K.mar.k1 + i * 0.13 * Z, 'tick');
+for (let i = 0; i < 10; i++) fx(K.mar.k2 + i * 0.13 * Z, 'tick');
+fx(K.mar.k3, 'pop'); for (let i = 0; i < 8; i++) fx(K.mar.k3 + .2 + i * 0.13 * Z, 'tick');
+[0, .5, 1.0, 1.5].forEach(d => fx(K.mar.bars + d * Z, 'rush')); fx(K.mar.stamp, 'chime'); fx(K.mar.toast, 'ding');
+[0, .4, .8].forEach(d => fx(K.abj.ch + d * Z, 'click')); K.abj.it.forEach(t => { fx(t, 'tick'); fx(t + .05, 'pop'); }); fx(K.abj.done, 'chime');
+for (let i = 0; i < 7; i++) fx(K.fim.road + i * 0.35 * Z, 'click');
 fx(K.fim.final - 0.2, 'rush'); fx(K.fim.plan, 'chime'); fx(K.fim.cta, 'pop'); fx(K.fim.cta + .1, 'swell');
-fs.writeFileSync(IG + 'projecao-sfx.json', JSON.stringify({ dur: DUR, ev: FX }));
+fs.writeFileSync(IG + (CURTA ? 'projecao-curta-sfx.json' : 'projecao-sfx.json'), JSON.stringify({ dur: DUR, ev: FX }));
 
 const sym = (c = '#b9f0cb', w = 100) => `<svg viewBox="0 0 100 100" style="width:${w}px;height:${w}px"><path d="M12 34V12H34M66 12H88V34M88 66V88H66M34 88H12V66" fill="none" stroke="#06cc3e" stroke-width="7" stroke-linecap="square"/><path d="M32 70L50 30L68 70" fill="none" stroke="${c}" stroke-width="7.5"/><path d="M40 58H60" fill="none" stroke="${c}" stroke-width="5"/></svg>`;
 const tile = n => U(IG + `post-${n}.png`);
@@ -155,7 +177,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#07120b;color:#effaf2
 </body></html>`;
 
 const renderFn = `(() => {
- const D=${JSON.stringify({ SC, K })};const K=D.K;
+ const D=${JSON.stringify({ SC, K, Z, INTRO })};const K=D.K,Z=D.Z,INTRO=D.INTRO;
  const E={out:p=>1-Math.pow(1-p,3),io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,back:p=>{const c=1.70158,d=c+1;return 1+d*Math.pow(p-1,3)+c*Math.pow(p-1,2)}};
  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const sg=(t,a,b)=>cl((t-a)/(b-a));const $=id=>document.getElementById(id);
  const bg=$('bg');let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -178,7 +200,7 @@ const renderFn = `(() => {
   const s0=D.SC[cur][0];
   if(cur===0){
    const pb=sg(t,.3,1.4);$('br0').style.strokeDashoffset=1-E.out(pb);const pa=sg(t,1.2,1.95);$('A0').setAttribute('transform','translate(0 '+(-70*(1-E.back(pa)))+')');$('A0').style.opacity=cl(pa*4);
-   act('t0a',E.out(sg(t,1.0,1.7)));act('t0b',E.out(sg(t,4.3,4.9)));
+   act('t0a',E.out(sg(t,INTRO.a,INTRO.a+.7)));act('t0b',E.out(sg(t,INTRO.b,INTRO.b+.6)));
   }
   if(cur===1){
    act('h1',E.out(sg(t,s0+.15,s0+.7)));act('bd',E.out(sg(t,K.dez.badge,K.dez.badge+.5)));
@@ -189,34 +211,35 @@ const renderFn = `(() => {
    act('h2',E.out(sg(t,s0+.15,s0+.7)));
    act('cC',E.out(sg(t,K.jan.c,K.jan.c+.5)));const gr=t>K.jan.g1&&t<K.jan.g1+.9||t>K.jan.g2&&t<K.jan.g2+.9;$('rec').style.opacity=gr&&Math.floor(t*3)%2===0?1:gr?.3:0;
    $('g1').style.opacity=t>=K.jan.g1?1:.35;$('g2').style.opacity=t>=K.jan.g2?1:.35;
-   act('cA',E.out(sg(t,K.jan.perfis-.3,K.jan.perfis+.2)));pps.forEach((p,i)=>pop(p,E.back(sg(t,K.jan.perfis+i*.5,K.jan.perfis+.5+i*.5))));
-   act('cB',E.out(sg(t,K.jan.cal-.4,K.jan.cal+.1)));cells.forEach((c,i)=>{const on=t>=K.jan.cal+i*.13;c.style.background=on?'#06cc3e':'#12301d';c.style.borderColor=on?'#5be887':'#1a3a28';});
+   act('cA',E.out(sg(t,K.jan.perfis-.3,K.jan.perfis+.2)));pps.forEach((p,i)=>pop(p,E.back(sg(t,K.jan.perfis+i*.5*Z,K.jan.perfis+.5*Z+i*.5*Z))));
+   act('cB',E.out(sg(t,K.jan.cal-.4,K.jan.cal+.1)));cells.forEach((c,i)=>{const on=t>=K.jan.cal+i*.13*Z;c.style.background=on?'#06cc3e':'#12301d';c.style.borderColor=on?'#5be887':'#1a3a28';});
   }
   if(cur===3){
    act('h3',E.out(sg(t,s0+.15,s0+.7)));const pho=document.querySelector('.phone');pho.style.opacity=E.out(sg(t,s0+.3,s0+.9));
-   tiles.forEach((p,i)=>{const q=E.back(sg(t,K.fev.tile+i*.45,K.fev.tile+.4+i*.45));p.style.opacity=cl(q*2);p.style.transform='scale('+(.7+.3*cl(q))+')';});
-   $('np').textContent=Math.min(9,Math.max(0,Math.floor((t-K.fev.tile)/.45)+1)).toString();
-   act('k2',E.out(sg(t,K.fev.cnt-.2,K.fev.cnt+.3)));$('c20').textContent=Math.round(20*E.out(sg(t,K.fev.cnt,K.fev.cnt+1.9)));$('c6').textContent=Math.round(6*E.out(sg(t,K.fev.cnt+1.3,K.fev.cnt+2.8)));
+   tiles.forEach((p,i)=>{const q=E.back(sg(t,K.fev.tile+i*.45*Z,K.fev.tile+.4+i*.45*Z));p.style.opacity=cl(q*2);p.style.transform='scale('+(.7+.3*cl(q))+')';});
+   $('np').textContent=Math.min(9,Math.max(0,Math.floor((t-K.fev.tile)/(.45*Z))+1)).toString();
+   act('k2',E.out(sg(t,K.fev.cnt-.2,K.fev.cnt+.3)));$('c20').textContent=Math.round(20*E.out(sg(t,K.fev.cnt,K.fev.cnt+1.9*Z)));$('c6').textContent=Math.round(6*E.out(sg(t,K.fev.cnt+1.3*Z,K.fev.cnt+2.8*Z)));
    act('ad',E.out(sg(t,K.fev.ad,K.fev.ad+.5)));$('dot').style.opacity=.5+.5*Math.sin(t*8);$('dot').style.transform='scale('+(1+.25*Math.sin(t*8))+')';
    act('nb',E.out(sg(t,K.fev.nb,K.fev.nb+.5)));
   }
   if(cur===4){
    act('h4',E.out(sg(t,s0+.15,s0+.7)));act('rep',E.out(sg(t,K.mar.rep-.2,K.mar.rep+.4)));
    const k=(id,a,b,max)=>{$(id).textContent=Math.round(max*E.out(sg(t,a,b))).toLocaleString('pt-BR');};
-   k('v1',K.mar.k1,K.mar.k1+1.8,1240);k('v2',K.mar.k2,K.mar.k2+1.3,86);k('v3',K.mar.k3,K.mar.k3+1.1,14);
-   barsEl.forEach((b,i)=>{b.style.width=(+b.dataset.w*E.out(sg(t,K.mar.bars+i*.5,K.mar.bars+.7+i*.5)))+'px';});
+   k('v1',K.mar.k1,K.mar.k1+1.8*Z,1240);k('v2',K.mar.k2,K.mar.k2+1.3*Z,86);k('v3',K.mar.k3,K.mar.k3+1.1*Z,14);
+   barsEl.forEach((b,i)=>{b.style.width=(+b.dataset.w*E.out(sg(t,K.mar.bars+i*.5*Z,K.mar.bars+.7*Z+i*.5*Z)))+'px';});
    const hs=1+.06*Math.sin(cl((t-K.mar.stamp)/1.2)*Math.PI);$('stamp').style.transform='scale('+hs+')';$('stamp').style.background=t>K.mar.stamp&&t<K.mar.stamp+1.3?'#d6b25e33':'transparent';
    const ty=E.out(sg(t,K.mar.toast,K.mar.toast+.5));const tout=E.out(sg(t,K.mar.toast+1.3,K.mar.toast+1.8));$('toast').style.top=(-220+330*ty-330*tout)+'px';
   }
   if(cur===5){
    act('h5',E.out(sg(t,s0+.15,s0+.7)));
-   chs.forEach((c,i)=>pop(c,E.back(sg(t,K.abj.ch+i*.4,K.abj.ch+.4+i*.4))));
+   chs.forEach((c,i)=>pop(c,E.back(sg(t,K.abj.ch+i*.4*Z,K.abj.ch+.4*Z+i*.4*Z))));
    act('ck',E.out(sg(t,K.abj.it[0]-.4,K.abj.it[0]+.1)));
    cis.forEach((c,i)=>{const q=E.out(sg(t,K.abj.it[i],K.abj.it[i]+.4));c.style.opacity=q;c.style.transform='translateX('+(-50*(1-q))+'px)';});
    act('pg',E.out(sg(t,K.abj.bar[0],K.abj.bar[0]+.5)));const bp=E.io(sg(t,K.abj.bar[0]+.3,K.abj.bar[1]));$('pgb').style.width=(bp*100)+'%';$('pgt').textContent=(t>=K.abj.done?'6':Math.min(6,Math.floor(bp*6.99)))+' de 6 meses';
   }
   if(cur===6){
-   rns.forEach((r,i)=>{const q=E.back(sg(t,K.fim.road+i*.35,K.fim.road+.4+i*.35));r.style.opacity=cl(q);r.style.transform='scale('+(.7+.3*cl(q))+')';});
+   rns.forEach((r,i)=>{const q=E.back(sg(t,K.fim.road+i*.35*Z,K.fim.road+.4+i*.35*Z));r.style.opacity=cl(q);r.style.transform='scale('+(.7+.3*cl(q))+')';});
+   $('rd').style.display=Z<1?'none':'block';
    const fi=sg(t,K.fim.final,K.fim.final+.7);$('fin').style.display=fi>0?'block':'none';$('fin').style.opacity=fi;
    act('pl',E.out(sg(t,K.fim.plan,K.fim.plan+.6)));const c=E.back(sg(t,K.fim.cta,K.fim.cta+.6));$('cta').style.opacity=cl(c);$('cta').style.transform='scale('+(.8+.2*cl(c)+.03*Math.sin(t*5))+')';
   }
@@ -231,11 +254,11 @@ const renderFn = `(() => {
   await pg.goto(U(tmp)); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(800);
   await pg.evaluate(renderFn);
   if (process.argv.includes('--preview')) {
-    const ts = (process.argv.find(a => a.startsWith('--t=')) || '--t=5,12,17,22,28,30,34,40,44,53,58,62,66,71,76,80,86').slice(4).split(',').map(Number);
+    const ts = (process.argv.find(a => a.startsWith('--t=')) || (CURTA ? '--t=1,6,11,13,17,21,25,28,31,35,38,41,44,47,49' : '--t=5,12,17,22,28,30,34,40,44,53,58,62,66,71,76,80,86')).slice(4).split(',').map(Number);
     for (const t of ts) { await pg.evaluate(t => window.render(t), t); await pg.screenshot({ path: IG + `_pj-${t}.png` }); }
     await b.close(); console.log('previews'); return;
   }
-  const silent = IG + '_proj-mudo.mp4';
+  const silent = IG + TAG + '-mudo.mp4';
   const soMix = process.argv.includes('--mix') && fs.existsSync(silent);
   if (!soMix) {
     const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'veryfast', silent], { stdio: ['pipe', 'ignore', 'ignore'] });
@@ -248,15 +271,15 @@ const renderFn = `(() => {
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
   }
   await b.close();
-  spawnSync('python3', [__dirname + '/sfx_projecao.py', IG + 'projecao-sfx.json', IG + '_proj-bed.wav'], { stdio: 'inherit' });
-  const ins = ['-i', silent, '-i', IG + '_proj-bed.wav', '-i', IG + '_proj-bed-sfx.wav'];
+  spawnSync('python3', [__dirname + '/sfx_projecao.py', IG + (CURTA ? 'projecao-curta-sfx.json' : 'projecao-sfx.json'), IG + TAG + '-bed.wav'], { stdio: 'inherit' });
+  const ins = ['-i', silent, '-i', IG + TAG + '-bed.wav', '-i', IG + TAG + '-bed-sfx.wav'];
   NAR.forEach(([t, n]) => ins.push('-i', NARR + n + '.wav'));
   let fc = '';
   NAR.forEach(([t, n], i) => { fc += `[${i + 3}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${Math.round(t * 1000)}|${Math.round(t * 1000)}[v${i}];`; });
   fc += NAR.map((_, i) => `[v${i}]`).join('') + `amix=inputs=${NAR.length}:normalize=0,apad=whole_dur=${DUR},volume=1.6,asplit=2[voz][vsc];`;
   fc += `[1:a]volume=0.8[mus];[mus][vsc]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=500[md];[2:a]volume=0.9[fx];[md][fx][voz]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[out]`;
-  const r = spawnSync('ffmpeg', ['-y', ...ins, '-filter_complex', fc, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(DUR), '-movflags', '+faststart', IG + 'projecao-crescimento.mp4'], { encoding: 'utf8' });
+  const r = spawnSync('ffmpeg', ['-y', ...ins, '-filter_complex', fc, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(DUR), '-movflags', '+faststart', IG + (CURTA ? 'projecao-crescimento-curta.mp4' : 'projecao-crescimento.mp4')], { encoding: 'utf8' });
   if (r.status !== 0) { console.log(r.stderr.slice(-1500)); process.exit(1); }
-  fs.rmSync(silent); fs.rmSync(IG + '_proj-bed.wav'); fs.rmSync(IG + '_proj-bed-sfx.wav');
+  fs.rmSync(silent); fs.rmSync(IG + TAG + '-bed.wav'); fs.rmSync(IG + TAG + '-bed-sfx.wav');
   console.log('video ok');
 })();
