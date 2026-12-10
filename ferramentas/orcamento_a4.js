@@ -15,7 +15,7 @@ const V = {
   ident: 8500, desc: 0.15, presenca: 4500, inpi: 1800, completoMes: 4500,
   // Crescimento com 2 gravações/mês: 8.500 base + 1.800 (2ª diária) + 2 x 400 (deslocamento) = 11.100
   cresBase: 8500, cresDiaria2: 1800, ida: 400, idas: 2,
-  meses: 6, site: 1400, num: '001/2026', data: '09/12/2026', ate: '24/12/2026',
+  meses: 6, site: 1400, num: '001/2026', data: '10/12/2026', ate: '24/12/2026',
 };
 V.cresMes = V.cresBase + V.cresDiaria2 + V.ida * V.idas;
 const identDesc = Math.round(V.ident * (1 - V.desc));
@@ -76,17 +76,17 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <div class="grid">
  <div class="c"><h3>Essencial</h3><div class="sb">Para começar com uma marca profissional</div>
   <div class="lb">Para começar</div><div class="pr">${brl(V.essencial)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.presencaMes)}<small> /mês</small></div><div class="mn">Contrato de ${V.meses} meses, com revisão no 3º mês</div>
   <ul>${li('Identidade Essencial: logo, cores, fontes, mini guia e avatar')}${li('1 rede social, 12 posts por mês (3 por semana) e perfil do Google')}${li('Relatório simples de uma página por mês')}${no('Sem papelaria e sem brinde impresso')}${no('Registro da marca no INPI: opcional (+' + brl(V.inpi) + ')')}</ul></div>
 
  <div class="c"><h3>Completo</h3><div class="sb">Marca completa e redes ativas</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.completoMes)}<small> /mês</small></div><div class="mn">Contrato de ${V.meses} meses, com revisão no 3º mês</div>
   <ul>${li('Identidade Profissional: manual de marca, papelaria, assinatura de e-mail, capas, arte de uniforme e adesivo, modelo de orçamento')}${li('Presença digital: perfis, Google Analytics, plano de 90 dias')}${li('Registro da marca no INPI (busca e protocolo)')}${li('Brinde: cartões e papel timbrado impressos')}${li('Instagram e LinkedIn: 16 posts e 2 vídeos por mês, cada post nas duas redes, relatório mensal')}${no('Sem gravação presencial: as fotos e vídeos curtos vêm do celular de vocês')}</ul></div>
 
  <div class="c rec"><div class="tag">Recomendado</div><h3>Crescimento</h3><div class="sb">Tudo do Completo, com a gente na obra</div>
   <div class="lb">Para começar</div><div class="pr">${brl(inicioPro)}</div>
-  <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div><div class="mn">Contrato mínimo de ${V.meses} meses</div>
+  <div class="lb">Todo mês</div><div class="pr m">${brl(V.cresMes)}<small> /mês</small></div><div class="mn">Contrato de ${V.meses} meses, com revisão no 3º mês</div>
   <div class="hi"><b>${V.idas} gravações presenciais por mês</b> em São Paulo, feitas por nós. Deslocamento incluso.</div>
   <ul>${li('Tudo do plano Completo')}${li('20 posts e 6 vídeos curtos (Reels) por mês')}${li('Estratégia de funil: mapeamos de onde vem cada pedido (Instagram, Google, anúncios, indicação)')}${li('Planilha de acompanhamento: do pedido até a obra fechada')}${li('Stories toda semana')}${li('Gestão de anúncios. A verba paga ao Instagram e ao Google fica por conta da ADVM')}${li('Relatório mensal de visitas e pedidos')}</ul></div>
 </div>
@@ -107,7 +107,8 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
 <tr><td>Funil: origem dos clientes mapeada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Planilha: do pedido à obra fechada</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td class="r"><span class="y">✓</span></td></tr>
 <tr><td>Relatório mensal</td><td>simples</td><td><span class="y">✓</span></td><td class="r"><span class="y">✓</span></td></tr>
-<tr><td>Contrato mínimo</td><td>6 meses</td><td>6 meses</td><td class="r">6 meses</td></tr>
+<tr><td>Contrato</td><td>6 meses</td><td>6 meses</td><td class="r">6 meses</td></tr>
+<tr><td>Saída sem multa</td><td>a partir do 4º mês</td><td>a partir do 4º mês</td><td class="r">a partir do 4º mês</td></tr>
 <tr class="pr"><td>Para começar</td><td>${brl(V.essencial)}</td><td>${brl(inicioPro)}</td><td class="r">${brl(inicioPro)}</td></tr>
 <tr class="pr"><td>Todo mês</td><td>${brl(V.presencaMes)}</td><td>${brl(V.completoMes)}</td><td class="r">${brl(V.cresMes)}</td></tr>
 </table></div>
@@ -145,15 +146,16 @@ li.no{color:#7a9a85}li.no i{width:22px;text-align:center;font-style:normal;flex:
  <li>Mudanças grandes no site e produção física (uniforme, adesivo, fachada)</li></ul></div></div>
 
 <div class="cond">
- <div><small>Pagamento</small>Pix ou transferência. Mensal todo dia 5, contrato mínimo de ${V.meses} meses</div>
+ <div><small>Pagamento</small>Pix ou transferência. Mensal todo dia 5. Contrato de ${V.meses} meses</div>
  <div><small>Prazo da identidade</small>Cerca de 3 semanas após o envio do material</div>
  <div><small>Aprovações</small>Textos e posts em até 2 dias úteis</div>
  <div><small>Resultados</small>Medimos e mostramos todo mês. Não prometemos número de pedidos.</div>
  <div><small>Registro da marca</small>Quem decide a concessão é o INPI; não garantimos o resultado.</div>
  <div><small>Direitos</small>Os direitos de uso da marca passam para a ADVM após o pagamento final.</div>
- <div><small>Revisões</small>Até 2 rodadas de ajuste por post ou vídeo.</div></div>
+ <div><small>Revisões</small>Até 2 rodadas de ajuste por post ou vídeo.</div>
+ <div><small>Revisão e saída</small>Reunião de revisão no fim do 3º mês. A partir do 4º mês, saída com 30 dias de aviso, sem multa. O setup não é reembolsável.</div></div>
 
-<div class="ft"><div><b>Luiz Fernando</b><br>Para aprovar, é só responder esta mensagem.</div><div style="text-align:right">Válido por 15 dias<br>até ${V.ate}</div></div>
+<div class="ft"><div><b>Luiz Fernando</b><br>Para aprovar, é só responder esta mensagem.</div><div style="text-align:right">Válido até<br>${V.ate}</div></div>
 </body></html>`;
 
 (async () => {
