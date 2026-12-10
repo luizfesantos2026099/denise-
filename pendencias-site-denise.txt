@@ -1,17 +1,34 @@
-Olá, Denise! Para finalizarmos o site com tudo o que ele merece, preciso de algumas informações e arquivos. Você pode responder por áudio e mandar as imagens como arquivo (não apenas print):
+Olá, Denise! Para deixarmos o site completo e no ar com tudo certo, preciso das informações abaixo. Pode responder por áudio, item por item. Fotos e logos, por favor, enviar como ARQUIVO (não print).
 
-ESSENCIAIS
-1. História: ano de fundação, quem fundou e como a empresa começou. A "Starsonic" foi o nome antigo?
-2. Nome oficial para o site: "ADVM tecnologia" ou "ADVM Tech"?
-3. Logos (PNG ou arquivo original) de UNESP, USF, Grupo SEB, ADN, MRV, Brookfield e Dock, e a confirmação de que podemos exibi-los.
-4. Fotos: suas, do Marcelo e da equipe; da fachada ou do escritório; de obras já entregues (com autorização do cliente e sem mostrar a posição de câmeras ou equipamentos).
-5. Selo oficial da Intelbras (Portal Sou Parceiro > Materiais de Marketing) e a classificação da ADVM no programa de canais.
-6. Contatos: o telefone fixo (11) 5060-3000 pode entrar no site? O endereço correto é "Praça" ou "Travessa" Barão de Japurá? Qual o horário de atendimento?
+A) SOBRE A EMPRESA
+1. Ano de fundação, quem fundou e como a empresa começou. A "Starsonic" foi o nome antigo?
+2. Nome oficial para usar no site e nas redes: "ADVM tecnologia" ou "ADVM Tech"?
+3. Em 2 ou 3 frases, com as suas palavras: por que um cliente deve escolher a ADVM? (o diferencial)
+4. Anos de mercado, tipos de clientes atendidos e regiões atendidas.
 
-SE POSSÍVEL
-7. Serviços: confirmar a lista (controle de acesso, câmeras, alarme, incêndio, redes) e o que a ADVM não faz.
-8. Projeto técnico: vocês fazem planta, memorial e projeto de incêndio/AVCB?
-9. Números: anos de mercado, tipos de clientes atendidos e regiões atendidas.
-10. Dois ou três depoimentos de clientes (nome, cargo e empresa, com autorização).
-11. Certificações e treinamentos da equipe (Intelbras e outras) e o responsável técnico (nome e registro profissional, se quiserem exibir).
-12. E-mail da conta Google que será a dona do Google Analytics e do perfil da empresa no Google.
+B) ARQUIVOS
+5. Logos (PNG ou arquivo original) de UNESP, USF, Grupo SEB, ADN, MRV, Brookfield e Dock, e a confirmação de que podemos exibi-los.
+6. Fotos: suas, do Marcelo e da equipe; da fachada ou do escritório; de obras entregues (com autorização do cliente e sem mostrar posição de câmeras ou equipamentos).
+7. Selo oficial da Intelbras (Portal Sou Parceiro > Materiais de Marketing) e a classificação da ADVM no programa.
+8. Dois ou três depoimentos de clientes (nome, cargo e empresa, com autorização).
+
+C) SERVIÇOS E CONFIANÇA
+9. Confirmar a lista de serviços (controle de acesso, câmeras, alarme, incêndio, redes) e o que a ADVM NÃO faz.
+10. Vocês fazem projeto técnico (planta, memorial, projeto de incêndio/AVCB)?
+11. Certificações e treinamentos da equipe e o responsável técnico (nome e registro profissional, se quiserem exibir).
+
+D) CONTATOS E DADOS
+12. Qual o número de WhatsApp oficial e quem responde os contatos que chegam pelo site?
+13. O telefone fixo (11) 5060-3000 pode entrar no site? Horário de atendimento?
+14. O endereço correto é "Praça" ou "Travessa" Barão de Japurá, 195?
+15. Nome completo e cargo de cada pessoa que terá cartão de visita (Denise, Valéria, Marcelo?).
+16. Quem cuida dos dados que chegam pelo formulário do site? (precisamos para a página de Política de Privacidade)
+
+E) CONTAS E ACESSOS
+17. E-mail da conta Google que será a dona do Google Analytics e do perfil da empresa no Google.
+18. Qual e-mail está cadastrado na conta da HostGator e quem vai pagar a renovação da hospedagem?
+19. Para as 4 caixas de e-mail (valeria.andrade@, denise.barbati@, suporte@ e comercial@), quem vai usar cada uma? As senhas serão entregues em canal seguro.
+
+F) APROVAÇÕES
+20. Podem confirmar a marca (nome, símbolo e cor verde)? Isso libera o registro no INPI e a impressão dos cartões.
+21. Revisão final: ao receber o site completo, vocês aprovam os textos da seção "Projetos"?
