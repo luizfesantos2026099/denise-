@@ -142,10 +142,85 @@ ul.ck li:last-child{border:0}
 .foot{border-top:1px solid #ffffff18;margin-top:80px;padding-top:26px;font-size:14px;color:#6f8f7b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left}
 .cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:34px;text-align:left}
 .cond div{border:1px solid #ffffff1c;border-radius:18px;padding:18px 20px;background:#ffffff08;font-size:15.5px;color:var(--mut)}.cond b{display:block;color:#fff;margin-bottom:4px;font-size:16px}
+
+/* ===== v2: dinâmica e design ===== */
+#fx{position:fixed;inset:0;z-index:-1;width:100%;height:100%;opacity:.55;pointer-events:none}
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,#06cc3e22,transparent 65%);pointer-events:none;z-index:0;transition:opacity .4s;mix-blend-mode:screen}
+section,header{z-index:1}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(110%) rotate(4deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*60ms)}
+.in .w>i,.w.in>i{transform:none}
+.shine{background:linear-gradient(100deg,var(--g) 20%,#d6ffe3 45%,var(--g) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4.5s linear infinite}
+.shine i{color:transparent}
+@keyframes sh{to{background-position:-220% 0}}
+h1 em,h2 em{display:inline}
+/* cartões com brilho que segue o mouse e inclinação */
+.card,.box{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s;will-change:transform}
+.card::after,.box::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),#06cc3e26,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after,.box:hover::after{opacity:1}
+.card:hover{border-color:#06cc3e66}
+.card .ic{width:46px;height:46px;border-radius:14px;background:#06cc3e1c;border:1px solid #06cc3e44;display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:24px;height:24px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* navegação lateral */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s}
+body.open .dots{opacity:1}
+.dots a{position:relative;width:10px;height:10px;border-radius:50%;background:#ffffff30;transition:.3s;display:block}
+.dots a.on{background:var(--g);transform:scale(1.5);box-shadow:0 0 14px #06cc3e}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;color:#fff;background:#07120bee;border:1px solid #ffffff22;padding:4px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}
+.dots a:hover span{opacity:1}
+@media(max-width:900px){.dots{display:none}}
+/* abas com indicador deslizante */
+.tabs{position:relative}
+.tabs .pill{position:absolute;top:6px;bottom:6px;left:0;background:var(--g);border-radius:99px;transition:transform .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1);z-index:0}
+.tab{position:relative;z-index:1;background:none!important;transition:color .3s}
+.tab.on{color:var(--noite)}
+.tab.on i{background:var(--noite)}
+/* sequência fixa do investimento */
+.pin{height:360vh;position:relative}
+.pin .stk{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.pin .lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;will-change:opacity,transform}
+.pin .eyebrow{position:absolute;top:13vh;left:0;right:0;text-align:center}
+.pin .bar2{position:absolute;bottom:9vh;left:50%;width:min(320px,70%);height:3px;background:#ffffff1a;transform:translateX(-50%);border-radius:3px;overflow:hidden}
+.pin .bar2 i{display:block;height:100%;width:0;background:var(--g)}
+.pin .hint{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6f8f7b}
+.big{position:relative}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;top:54%;height:.07em;width:calc(var(--sk,0)*104%);background:var(--g);box-shadow:0 0 18px var(--g)}
+.val{padding:0}
+.noscript-val{display:none}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}.pin .stk{position:static;height:auto;display:block;padding:90px 0}.pin .lay{position:static;padding:30px 0}.pin .bar2,.pin .hint{display:none}}
+/* cronograma com linha que desenha */
+.tl{position:relative}
+.st{opacity:.25;transform:translateY(14px);transition:.6s}
+.st.on{opacity:1;transform:none}
+.st::before{transform-origin:left;transform:scaleX(0);transition:transform .9s .1s}
+.st.on::before{transform:scaleX(1)}
+/* linhas das contas */
+.row{transition:background .25s,padding .25s;border-radius:14px}
+.row:hover{background:#ffffff08;padding-left:14px;padding-right:14px}
+/* botões */
+.btn{position:relative;transition:transform .2s,box-shadow .3s}
+.btn.p{box-shadow:0 8px 30px #06cc3e44}
+.btn.p:hover{box-shadow:0 10px 44px #06cc3e88}
+.btn:active{transform:scale(.97)}
+#conf{position:fixed;inset:0;z-index:200;pointer-events:none}
+.sel{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--menta);background:#06cc3e18;border:1px solid #06cc3e44;border-radius:99px;padding:6px 16px}
+/* cartão de comparação rápida */
+.cmp{margin-top:26px;border:1px solid #ffffff1c;border-radius:22px;overflow:hidden;background:#ffffff06}
+.cmp summary{cursor:pointer;list-style:none;padding:18px 24px;font:600 15px Inter;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.cmp summary::-webkit-details-marker{display:none}
+.cmp summary::after{content:"+";font-size:24px;color:var(--g);transition:transform .3s}
+.cmp[open] summary::after{transform:rotate(45deg)}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:11px 16px;text-align:center;border-top:1px solid #ffffff12}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--mut);padding-left:24px}
+.cmp th{color:#fff;font:500 16px Outfit}.cmp th.r{color:var(--g)}
+.cmp .y{color:var(--g)}.cmp .n0{color:#5d7a68}
+.cmp-w{overflow-x:auto}
 </style>
 </head>
 <body class="lock">
-<div class="bgfx"></div>
+<div class="bgfx"></div><canvas id="fx"></canvas><div class="spot" id="spot"></div>
 <div class="prog" id="prog"></div>
 
 <!-- ENVELOPE -->
@@ -163,12 +238,14 @@ ul.ck li:last-child{border:0}
   </div>
 </div>
 
+<nav class="dots" id="dots"><a href="#top"><span>Início</span></a><a href="#viu"><span>Diagnóstico</span></a><a href="#planos"><span>Planos</span></a><a href="#valor"><span>Investimento</span></a><a href="#inicio"><span>Para começar</span></a><a href="#cron"><span>Cronograma</span></a><a href="#escopo"><span>Combinados</span></a><a href="#final"><span>Aceitar</span></a></nav>
+<canvas id="conf"></canvas>
 <div class="bar"><div class="lg">ADVM<span> tecnologia</span></div><div>Proposta 001/2026 · válida até 24/12</div><a href="#final">Aceitar proposta</a></div>
 
 <!-- HERO -->
 <header class="hero" id="top"><div class="wrap">
   <div class="chips rv"><span class="chip">Proposta nº 001/2026</span><span class="chip">10 de dezembro de 2026</span><span class="chip">Válida até 24/12/2026</span></div>
-  <h1 class="rv d1">Uma proposta feita para a <em>ADVM&nbsp;tecnologia.</em></h1>
+  <h1 class="split rv d1">Uma proposta feita para a <em class="shine">ADVM&nbsp;tecnologia.</em></h1>
   <p class="lead rv d2">Trinta anos de obras e mais de trezentos projetos entregues merecem uma marca e uma presença digital à altura. Esta página mostra, com clareza, o que propomos e quanto custa.</p>
   <div class="btns rv d3"><a class="btn p" href="#planos">Ver os planos</a><a class="btn s" href="#valor">Ir direto ao investimento</a></div>
 </div><div class="scrollhint">role para baixo</div></header>
@@ -176,20 +253,20 @@ ul.ck li:last-child{border:0}
 <!-- DIAGNÓSTICO -->
 <section id="viu"><div class="wrap">
   <span class="eyebrow rv">O que a gente viu</span>
-  <h2 class="rv d1">Uma empresa <em>sólida</em> com uma vitrine ainda por construir.</h2>
+  <h2 class="split rv d1">Uma empresa <em>sólida</em> com uma vitrine ainda por construir.</h2>
   <p class="lead rv d2">A ADVM tem o que a maioria das empresas leva anos para conquistar: reputação e histórico. O que falta é mostrar isso com a mesma qualidade com que as obras são entregues.</p>
   <div class="cards">
-    <div class="card rv"><div class="n" data-n="300" data-pre="+">0</div><h3>obras entregues</h3><p>Prova concreta de experiência, hoje invisível para quem pesquisa na internet.</p></div>
-    <div class="card rv d1"><div class="n" data-n="30">0</div><h3>anos de mercado</h3><p>Uma história que pode virar o principal argumento de confiança da marca.</p></div>
-    <div class="card hl rv d2"><div class="n">✓</div><h3>site no ar</h3><p>advmtech.com.br já publicado, pronto para receber tráfego e pedidos de orçamento.</p></div>
-    <div class="card rv d3"><div class="n">0</div><h3>marca e redes</h3><p>Ainda não há identidade visual própria, perfis nas redes nem rotina de conteúdo. Tudo parte do zero, com planejamento.</p></div>
+    <div class="card rv"><div class="n" data-n="300" data-pre="+">0</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3>obras entregues</h3><p>Prova concreta de experiência, hoje invisível para quem pesquisa na internet.</p></div>
+    <div class="card rv d1"><div class="n" data-n="30">0</div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>anos de mercado</h3><p>Uma história que pode virar o principal argumento de confiança da marca.</p></div>
+    <div class="card hl rv d2"><div class="n">✓</div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>site no ar</h3><p>advmtech.com.br já publicado, pronto para receber tráfego e pedidos de orçamento.</p></div>
+    <div class="card rv d3"><div class="n">0</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>marca e redes</h3><p>Ainda não há identidade visual própria, perfis nas redes nem rotina de conteúdo. Tudo parte do zero, com planejamento.</p></div>
   </div>
 </div></section>
 
 <!-- ESTRATÉGIA -->
 <section class="strat"><div class="wrap">
   <span class="eyebrow rv">Como trabalhamos</span>
-  <h2 class="rv d1">Nada é publicado <em>por acaso.</em></h2>
+  <h2 class="split rv d1">Nada é publicado <em>por acaso.</em></h2>
   <p class="lead rv d2">Cada post, carrossel e vídeo nasce de um planejamento: do roteiro à edição profissional e à publicação, com um objetivo definido para cada peça.</p>
   <div class="pillars rv d3"><span>Roteiro</span><span>Captação</span><span>Edição profissional</span><span>Legendas e capa</span><span>Publicação</span><span>Relatório</span></div>
 </div></section>
@@ -197,32 +274,47 @@ ul.ck li:last-child{border:0}
 <!-- PLANOS -->
 <section id="planos"><div class="wrap">
   <span class="eyebrow rv">Os três caminhos</span>
-  <h2 class="rv d1">Escolha o ritmo <em>da ADVM.</em></h2>
+  <h2 class="split rv d1">Escolha o ritmo <em>da ADVM.</em></h2>
   <p class="lead rv d2">Os três começam com identidade visual e seguem com conteúdo todo mês. A diferença está em quanto a ADVM quer aparecer e em quanto quer delegar.</p>
   <div class="tabs rv d3" id="tabs"></div>
   <div class="plan fade" id="plan"></div>
+  <details class="cmp rv"><summary>Comparar os três lado a lado</summary><div class="cmp-w"><table>
+   <tr><th></th><th>Essencial</th><th>Completo</th><th class="r">Crescimento</th></tr>
+   <tr><td>Redes sociais</td><td>1</td><td>Instagram + LinkedIn</td><td>Instagram + LinkedIn</td></tr>
+   <tr><td>Posts e carrosséis por mês</td><td>12</td><td>16</td><td>20</td></tr>
+   <tr><td>Vídeos por mês, com edição profissional</td><td class="n0">—</td><td>2</td><td>6</td></tr>
+   <tr><td>Gravações presenciais por mês</td><td class="n0">—</td><td class="n0">—</td><td>2</td></tr>
+   <tr><td>Planejamento estratégico</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Stories toda semana</td><td class="n0">—</td><td class="n0">—</td><td class="y">✓</td></tr>
+   <tr><td>Gestão de anúncios e funil</td><td class="n0">—</td><td class="n0">—</td><td class="y">✓</td></tr>
+   <tr><td>Relatório</td><td>Simples</td><td>Mensal</td><td>Mensal completo</td></tr>
+   <tr><td>Identidade e brinde impresso</td><td>Essencial</td><td>Profissional + brinde</td><td>Profissional + brinde</td></tr>
+   <tr><td>Para começar</td><td>R$ 2.800</td><td>R$ 13.525</td><td>R$ 13.525</td></tr>
+   <tr><td>Por mês (mín. 6 meses)</td><td>R$ 1.800</td><td>R$ 4.500</td><td class="y">R$ 11.100</td></tr>
+  </table></div></details>
 </div></section>
 
 <!-- VALOR -->
-<section class="val" id="valor"><div class="wrap">
-  <span class="eyebrow rv">Investimento</span>
-  <div class="step" data-s="1">
+<section class="val" id="valor"><div class="pin" id="pin"><div class="stk">
+  <span class="eyebrow">Investimento</span>
+  <div class="lay" id="l1">
     <p class="ref">Como referência de mercado, agências de São Paulo costumam cobrar por mês, para um trabalho completo de marketing para pequenas e médias empresas:</p>
-    <div class="big" id="b1" data-a="6" data-b="15">R$ 6 a 15 mil</div>
+    <div class="big"><span class="strike" id="sk"><span id="b1">R$ 0 a 0 mil</span></span></div>
     <p class="note">Faixa de pesquisa de terceiros, sem verba de anúncios; varia muito entre agências. Não é uma cotação.</p>
   </div>
-  <div class="arrow rv">↓</div>
-  <div class="step" data-s="2">
+  <div class="lay" id="l2" style="opacity:0">
     <p class="ref">O plano Crescimento, com gravação presencial, anúncios e deslocamento incluídos:</p>
-    <div class="big gr" id="b2" data-v="11100">R$ 0</div>
+    <div class="big gr" id="b2">R$ 0</div>
     <p class="note">por mês, com contrato mínimo de 6 meses. Verba de anúncios não inclusa.</p>
   </div>
-</div></section>
+  <div class="hint" id="hint">role devagar</div>
+  <div class="bar2"><i id="pbar"></i></div>
+</div></div></section>
 
 <!-- INÍCIO -->
 <section id="inicio"><div class="wrap">
   <span class="eyebrow rv">Para começar</span>
-  <h2 class="rv d1">Antes do mês um, <em>a base.</em></h2>
+  <h2 class="split rv d1">Antes do mês um, <em>a base.</em></h2>
   <p class="lead rv d2">Nos planos Completo e Crescimento, o pagamento inicial reúne tudo o que é feito uma única vez. O site (R$ 1.400) já está entregue e não entra nesta conta.</p>
   <div class="rows rv d3">
     <div class="row"><span>Identidade visual Profissional<small>R$ 8.500 com 15% de desconto. Manual da marca, papelaria, assinatura de e-mail, capas, modelo de orçamento e brinde impresso.</small></span><span>R$ 7.225</span></div>
@@ -237,7 +329,7 @@ ul.ck li:last-child{border:0}
 <!-- TIMELINE -->
 <section id="cron"><div class="wrap">
   <span class="eyebrow rv">Cronograma</span>
-  <h2 class="rv d1">Dezembro prepara. <em>Janeiro acelera.</em></h2>
+  <h2 class="split rv d1">Dezembro prepara. <em>Janeiro acelera.</em></h2>
   <p class="lead rv d2">Dezembro é de preparação, sem gravações. O mês de janeiro marca o início do conteúdo mensal e das gravações presenciais do plano Crescimento.</p>
   <div class="tl rv d3">
     <div class="st"><h3><small>Dezembro</small>Preparação</h3><p>Contrato e entrada. Identidade em cerca de 3 semanas, com brinde. Registro da marca, perfis e calendário.</p></div>
@@ -251,7 +343,7 @@ ul.ck li:last-child{border:0}
 <!-- ESCOPO -->
 <section id="escopo"><div class="wrap">
   <span class="eyebrow rv">Combinados</span>
-  <h2 class="rv d1">O que cada lado <em>entrega.</em></h2>
+  <h2 class="split rv d1">O que cada lado <em>entrega.</em></h2>
   <div class="two">
     <div class="box rv"><div class="lb">O que a ADVM fornece</div><ul class="ck" style="margin-top:14px">
       <li>Logos, fotos e textos que já existirem</li>
@@ -273,9 +365,9 @@ ul.ck li:last-child{border:0}
 <!-- FINAL -->
 <section class="final" id="final"><div class="wrap">
   <span class="eyebrow rv">Próximo passo</span>
-  <h2 class="rv d1">Vamos <em>começar?</em></h2>
+  <h2 class="split rv d1">Vamos <em>começar?</em></h2>
   <p class="lead rv d2" style="margin:0 auto">Diga qual caminho faz mais sentido e preparamos o contrato e a entrada. Se preferir, marcamos uma conversa rápida para tirar dúvidas.</p>
-  <div class="btns rv d3" style="justify-content:center"><a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Aceitar pelo WhatsApp</a><a class="btn s" href="#planos">Rever os planos</a></div>
+  <div class="sel rv" id="sel">Plano escolhido: Crescimento</div><br><div class="btns rv d3" style="justify-content:center"><a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Aceitar pelo WhatsApp</a><a class="btn s" href="#planos">Rever os planos</a></div>
   <div class="cond rv d4">
     <div><b>Pagamento</b>Pix ou transferência. Mensalidade todo dia 5.</div>
     <div><b>Contrato</b>Mínimo de 6 meses, igual para os três caminhos.</div>
@@ -338,14 +430,98 @@ function countIn(el){
   el.querySelectorAll&&el.querySelectorAll('[data-n]').forEach(function(n){anim(n,+n.dataset.n,n.dataset.pre||'')});
 }
 function anim(n,to,pre){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);n.textContent=pre+Math.round(to*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-// valores: revelam quando entram na tela
-var so=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting)return; var s=e.target; s.classList.add('on'); so.unobserve(s);
-  if(s.dataset.s==="2"){var b=document.getElementById('b2'),t0=null,to=+b.dataset.v;(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1800),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent="R$ "+v.toLocaleString('pt-BR');if(p<1)requestAnimationFrame(f)})(performance.now())}
-})},{threshold:.55});
-document.querySelectorAll('.step').forEach(function(s){so.observe(s)});
 // progresso
 addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// ===== v2 =====
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches, FINE=matchMedia('(pointer:fine)').matches;
+// palavras animadas nos títulos
+document.querySelectorAll('.split').forEach(function(h){
+  var i=0;
+  (function walk(n){Array.from(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){
+      if(!t)return; if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
+      var w=document.createElement('span');w.className='w';var x=document.createElement('i');x.style.setProperty('--i',i++);x.textContent=t.replace(/ /g,' ');w.appendChild(x);f.appendChild(w)});
+      c.replaceWith(f)}
+    else if(c.nodeType===1){walk(c)}})})(h);
+});
+// plano escolhido no botão final
+var _plano=plano;
+plano=function(i){_plano(i);var el=document.getElementById('sel');if(el)el.textContent='Plano escolhido: '+PLANOS[i].k;
+  var t=document.querySelectorAll('.tab'),pill=document.getElementById('pill');
+  if(pill&&t[i]){pill.style.width=t[i].offsetWidth+'px';pill.style.transform='translateX('+(t[i].offsetLeft-6)+'px)'}
+  tween(document.querySelector('#plan .pr'),+PLANOS[i].ini.replace(/\D/g,''));tween(document.querySelector('#plan .pr.m'),+PLANOS[i].mes.replace(/\D/g,''),' <small> /mês</small>')};
+function tween(el,to,suf){if(!el)return;if(RM){return}var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/600),v=Math.round(to*(1-Math.pow(1-p,3)));el.innerHTML='R$ '+v.toLocaleString('pt-BR')+(suf||(el.classList.contains('m')?'<small> /mês</small>':''));if(p<1)requestAnimationFrame(f)})(performance.now())}
+// pílula deslizante: recria dentro de #tabs depois de cada render
+var _tabsObs=new MutationObserver(function(){var tb=document.getElementById('tabs');if(!tb.querySelector('.pill')){var p=document.createElement('span');p.className='pill';p.id='pill';tb.insertBefore(p,tb.firstChild);var on=tb.querySelector('.tab.on');if(on){p.style.transition='none';p.style.width=on.offsetWidth+'px';p.style.transform='translateX('+(on.offsetLeft-6)+'px)';void p.offsetWidth;p.style.transition=''}}});
+_tabsObs.observe(document.getElementById('tabs'),{childList:true});
+plano(2);
+// brilho e inclinação nos cartões
+document.querySelectorAll('.card,.box').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+    if(FINE&&!RM)c.style.transform='perspective(900px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*6)+'deg) translateY(-3px)'});
+  c.addEventListener('mouseleave',function(){c.style.transform=''});
+});
+// luz que segue o mouse
+var spot=document.getElementById('spot');
+if(FINE){addEventListener('mousemove',function(e){spot.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true})}else{spot.style.display='none'}
+// cronograma acende em sequência
+var so2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var all=Array.from(e.target.parentNode.children);setTimeout(function(){e.target.classList.add('on')},all.indexOf(e.target)*220);so2.unobserve(e.target)}})},{threshold:.3});
+document.querySelectorAll('.st').forEach(function(x){so2.observe(x)});
+// navegação lateral
+var secs=['top','viu','planos','valor','inicio','cron','escopo','final'].map(function(id){return document.getElementById(id)});
+var dl=document.querySelectorAll('#dots a');
+function nav(){var y=innerHeight*.45,cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<y)cur=i});dl.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+// sequência fixa do investimento
+var pin=document.getElementById('pin'),l1=document.getElementById('l1'),l2=document.getElementById('l2'),b1=document.getElementById('b1'),b2=document.getElementById('b2'),sk=document.getElementById('sk'),pb=document.getElementById('pbar'),hint=document.getElementById('hint');
+function ease(x){return 1-Math.pow(1-x,3)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function seq(){
+  if(RM){b1.textContent='R$ 6 a 15 mil';b2.textContent='R$ 11.100';return}
+  var r=pin.getBoundingClientRect(),p=clamp(-r.top/(pin.offsetHeight-innerHeight),0,1);
+  pb.style.width=(p*100)+'%';hint.style.opacity=p<.08?1:0;
+  var a=ease(clamp(p/.28,0,1));
+  b1.textContent='R$ '+Math.round(6*a)+' a '+Math.round(15*a)+' mil';
+  sk.style.setProperty('--sk',clamp((p-.36)/.1,0,1));
+  var out=clamp((p-.44)/.14,0,1), inn=clamp((p-.55)/.14,0,1);
+  l1.style.opacity=1-out;l1.style.transform='translateY('+(-out*60)+'px) scale('+(1-out*.06)+')';l1.style.filter='blur('+(out*10)+'px)';
+  l2.style.opacity=inn;l2.style.transform='translateY('+((1-inn)*60)+'px) scale('+(.94+inn*.06)+')';
+  var c=ease(clamp((p-.6)/.3,0,1));b2.textContent='R$ '+Math.round(11100*c).toLocaleString('pt-BR');
+}
+// progresso + tudo que depende da rolagem
+var tick=false;
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){nav();seq();tick=false})}},{passive:true});
+addEventListener('resize',function(){plano(cur);seq()});
+nav();seq();
+// fundo: circuitos com pulsos, reage ao mouse
+(function(){
+  var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,N=[],P=[],mx=.5,my=.5,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;var g=110*dpr,cols=Math.ceil(W/g)+1,rows=Math.ceil(H/g)+1;N=[];
+    for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)if(Math.random()<.34)N.push({x:i*g+(Math.random()-.5)*g*.4,y:j*g+(Math.random()-.5)*g*.4});}
+  size();addEventListener('resize',size);
+  addEventListener('mousemove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+  function spawn(){if(N.length<3)return;var a=N[Math.random()*N.length|0],best=null,bd=1e9;N.forEach(function(n){var d=Math.hypot(n.x-a.x,n.y-a.y);if(d>10&&d<bd&&d<300*dpr){bd=d;best=n}});if(best)P.push({a:a,b:best,t:0,v:.006+Math.random()*.01})}
+  var last=0;
+  function draw(t){
+    if(document.hidden){requestAnimationFrame(draw);return}
+    x.clearRect(0,0,W,H);var ox=(mx-.5)*-24*dpr,oy=(my-.5)*-24*dpr+(scrollY*.05%(110*dpr));
+    x.lineWidth=1*dpr;x.strokeStyle='rgba(6,204,62,.10)';
+    N.forEach(function(a,i){for(var k=i+1;k<Math.min(N.length,i+6);k++){var b=N[k],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<190*dpr){x.beginPath();x.moveTo(a.x+ox,a.y+oy);x.lineTo(b.x+ox,a.y+oy);x.lineTo(b.x+ox,b.y+oy);x.stroke()}}
+      x.fillStyle='rgba(6,204,62,.28)';x.fillRect(a.x+ox-1.5*dpr,a.y+oy-1.5*dpr,3*dpr,3*dpr)});
+    if(t-last>260&&P.length<14){spawn();last=t}
+    P=P.filter(function(p){p.t+=p.v*(1+Math.min(3,Math.abs(scrollY-(draw.sy||0))/30));var px=p.a.x+(p.b.x-p.a.x)*Math.min(1,p.t*2),py=p.a.y+(p.b.y-p.a.y)*Math.max(0,p.t*2-1);
+      var gx=x.createRadialGradient(px+ox,py+oy,0,px+ox,py+oy,14*dpr);gx.addColorStop(0,'rgba(91,232,135,.95)');gx.addColorStop(1,'rgba(6,204,62,0)');x.fillStyle=gx;x.beginPath();x.arc(px+ox,py+oy,14*dpr,0,7);x.fill();return p.t<1});
+    draw.sy=scrollY;requestAnimationFrame(draw)}
+  if(!RM)requestAnimationFrame(draw);else c.style.display='none';
+})();
+// confete ao aceitar
+function confete(){if(RM)return;var c=document.getElementById('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var r=document.getElementById('wa').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,A=[];
+  for(var i=0;i<110;i++){var a=Math.random()*6.28,v=4+Math.random()*9;A.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,s:4+Math.random()*6,c:['#06cc3e','#5be887','#b9f0cb','#ffffff'][i%4],r:Math.random()*6,l:1})}
+  (function f(){x.clearRect(0,0,c.width,c.height);var alive=0;A.forEach(function(p){p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.l-=.011;if(p.l>0){alive++;x.globalAlpha=p.l;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r+=.1);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}});if(alive)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+document.getElementById('wa').addEventListener('click',confete);
+// botão magnético
+if(FINE&&!RM)document.querySelectorAll('.btn.p').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
 </script>
 </body>
 </html>
